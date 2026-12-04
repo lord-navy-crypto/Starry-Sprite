@@ -26,9 +26,9 @@ import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 
 /**
- * A persistent flying companion.
+ * A flying companion that can be tamed.
  *
- * Wild Wisps wander through the air. Feed one Stardust to tame it; its owner
+ * Wild Wisps wander through the air and may despawn naturally. Feed one Stardust to tame it; its owner
  * can then toggle sitting with an empty hand, heal it with Stardust, and have
  * it follow them between nearby locations.
  */

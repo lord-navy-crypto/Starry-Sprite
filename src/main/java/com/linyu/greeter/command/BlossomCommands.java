@@ -1,6 +1,7 @@
 package com.linyu.greeter.command;
 
 import com.linyu.greeter.GreeterMod;
+import com.linyu.greeter.teleport.BlossomTeleportService;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -13,7 +14,6 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 
 import java.util.Set;
@@ -47,13 +47,17 @@ public final class BlossomCommands {
             return 0;
         }
 
-        BlockPos origin = BlockPos.ORIGIN;
-        int safeY = destination.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, origin) + 1;
+        BlockPos landing = BlossomTeleportService.findSafeLanding(destination, BlockPos.ORIGIN);
+        if (landing == null) {
+            source.sendError(Text.translatable("commands.linyu-greeter.blossom.failed"));
+            return 0;
+        }
+
         boolean moved = player.teleport(
                 destination,
-                0.5,
-                safeY,
-                0.5,
+                landing.getX() + 0.5,
+                landing.getY(),
+                landing.getZ() + 0.5,
                 Set.of(),
                 player.getYaw(),
                 player.getPitch(),
@@ -75,14 +79,19 @@ public final class BlossomCommands {
     private static int returnToOverworld(ServerCommandSource source) throws CommandSyntaxException {
         ServerPlayerEntity player = source.getPlayerOrThrow();
         ServerWorld destination = source.getServer().getOverworld();
-        BlockPos spawn = destination.getSpawnPoint().getPos();
-        int safeY = destination.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, spawn) + 1;
+        BlockPos preferred = destination.getSpawnPoint().getPos();
+        BlockPos landing = BlossomTeleportService.findSafeLanding(destination, preferred);
+
+        if (landing == null) {
+            source.sendError(Text.translatable("commands.linyu-greeter.blossom.failed"));
+            return 0;
+        }
 
         boolean moved = player.teleport(
                 destination,
-                spawn.getX() + 0.5,
-                safeY,
-                spawn.getZ() + 0.5,
+                landing.getX() + 0.5,
+                landing.getY(),
+                landing.getZ() + 0.5,
                 Set.of(),
                 player.getYaw(),
                 player.getPitch(),

@@ -1,6 +1,6 @@
 # Starry Sprite — 星辰精灵
 
-**Development version:** `1.6.3-alpha.1`  
+**Development version:** `1.6.4-alpha.1`  
 **Minecraft:** Java Edition 1.21.10 · **Fabric** · **Java 21**
 
 A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi-biome Blossom Realm.
@@ -15,16 +15,19 @@ A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi
   - Its owner can feed Stardust to restore health.
   - Tamed Wisps follow their owner; wild Wisps wander independently.
   - Wild Wisps can rarely spawn in Blossom Grove and Starlit Meadow (single-entity groups, low spawn weight); they are not added to Moonpetal Lake.
+  - Natural spawns require a clear, dry surface position above safe ground; magma, campfires, cactus, and blocked headroom are rejected.
   - Wild Wisps are allowed to despawn naturally. Tamed companions are marked persistent so they remain with their owners.
   - The Wisp no longer places temporary Light blocks in the world, avoiding orphaned world edits after unload or death.
 - **Blossom Portal Stone** — craft it from Stardust, Cherry Planks, and an Amethyst Shard. Place it and right-click to travel between the Overworld and Blossom Realm. It searches for a safe landing surface near the destination and uses cherry-petal particles during travel.
 - **Moonpetal Crystal Ore** — a rare underground ore placed between Y=-48 and Y=24 in all three Blossom Realm biomes. It replaces stone and deepslate ore-replaceable blocks and drops Moonpetal Shards.
+- **Portal safety** — portal stones and administrative travel share one landing validator. The search rejects fluids, blocked headroom, magma, campfires, cactus, and fire; if no safe landing exists, travel is cancelled instead of using an unchecked fallback. Portal stones now only connect the Overworld and Blossom Realm.
+- **Runtime GameTests** — the Gradle build launches a headless Minecraft 1.21.10 server, loads the real registries/data pack, and runs five server-side tests covering Wisp spawn restrictions, wild-to-tamed persistence, safe landing validation, and Moonpetal resource registration.
 - **Blossom Realm terrain** — uses its own `linyu-greeter:blossom_realm` noise-settings profile rather than directly referencing the Overworld. The profile is derived from the 1.21.10 vanilla amplified terrain router, with a moderated density amplitude, lower mountain fade ceiling, and a slightly raised sea level. It preserves the vanilla cave/aquifer router and biome surface rules as a compatibility baseline.
 - **Blossom Realm** — a separate dimension with climate-driven biome distribution:
   - **Blossom Grove** — warm, humid cherry-blossom woodland.
   - **Starlit Meadow** — open flowered grassland with bees and small grazing animals.
   - **Moonpetal Lake** — cool, water-rich region with aquatic plants, fish, frogs, turtles, and axolotls.
-  - The realm reuses Minecraft's Overworld noise terrain, caves, and height range while using its own biome layout and colors.
+  - The realm uses its own mod-owned noise-settings profile derived from Minecraft 1.21.10 Amplified terrain data. It preserves the vanilla cave/aquifer and height-range wiring while tuning the highland density and mountain fade.
 - **Bilingual names and feedback** — Simplified Chinese and English.
 
 ## Entering the Blossom Realm
@@ -61,7 +64,7 @@ GitHub Actions:
 - Rejects accidental vanilla block-loot-table overrides.
 - Builds the mod with Java 21 and uploads the JAR as a workflow artifact.
 
-These checks verify resource structure and compilation. They do not replace an in-game dimension-generation and multiplayer smoke test.
+These checks validate resource structure, load the actual server registries, and exercise five runtime contracts. They do not replace visual client-side terrain sampling, multiplayer smoke tests, or long-duration survival testing.
 
 ## Compatibility
 
@@ -72,6 +75,7 @@ These checks verify resource structure and compilation. They do not replace an i
 
 ## Version history
 
+- **1.6.4-alpha.1** — register safe natural Wisp spawn restrictions, share validated portal/command landing logic, restrict portal travel to supported dimensions, fix the invalid Moonpetal Lake seagrass feature ID, and add five server GameTests including real natural spawning and wild-to-tamed persistence.
 - **1.6.3-alpha.1** — independent Blossom Realm noise-settings profile with a moderated amplified highland shape, lower mountain fade ceiling, and raised sea level.
 - **1.6.2-alpha.1** — rare natural Wisp spawns, correct wild/tamed despawn persistence, Moonpetal Crystal Ore and shard, underground ore generation across the three realm biomes, and expanded CI resource-graph validation.
 - **1.6.1-alpha.1** — tameable Wisp companion AI, owner follow/sit/feed interactions, hover and tail animation, three climate-driven Blossom Realm biomes, aquatic flora/fauna, craftable bidirectional Portal Stone, safe landing search, stronger resource validation.
