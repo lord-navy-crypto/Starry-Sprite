@@ -348,6 +348,8 @@ jobs:
             build/test-results/**
             build/reports/**
             build/gametest/**
+            run/**/logs/**
+            build/run/**/logs/**
           if-no-files-found: ignore
 
       - name: Upload mod JAR
