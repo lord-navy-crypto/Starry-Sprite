@@ -14,6 +14,7 @@ A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi
   - Right-click a tamed Wisp with an empty hand to toggle sitting.
   - Its owner can feed Stardust to restore health.
   - Tamed Wisps follow their owner; wild Wisps wander independently.
+  - Wild Wisps are currently obtained through the spawn egg; natural biome spawning is deferred until spawn density and restrictions are tuned.
   - The Wisp no longer places temporary Light blocks in the world, avoiding orphaned world edits after unload or death.
 - **Blossom Realm** — a separate dimension with climate-driven biome distribution:
   - **Blossom Grove** — warm, humid cherry-blossom woodland.
