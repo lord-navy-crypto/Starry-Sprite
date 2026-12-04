@@ -1,6 +1,6 @@
 # Starry Sprite — 星辰精灵
 
-**Development version:** `1.6.2-alpha.1`  
+**Development version:** `1.6.3-alpha.1`  
 **Minecraft:** Java Edition 1.21.10 · **Fabric** · **Java 21**
 
 A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi-biome Blossom Realm.
@@ -19,6 +19,7 @@ A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi
   - The Wisp no longer places temporary Light blocks in the world, avoiding orphaned world edits after unload or death.
 - **Blossom Portal Stone** — craft it from Stardust, Cherry Planks, and an Amethyst Shard. Place it and right-click to travel between the Overworld and Blossom Realm. It searches for a safe landing surface near the destination and uses cherry-petal particles during travel.
 - **Moonpetal Crystal Ore** — a rare underground ore placed between Y=-48 and Y=24 in all three Blossom Realm biomes. It replaces stone and deepslate ore-replaceable blocks and drops Moonpetal Shards.
+- **Blossom Realm terrain** — uses its own `linyu-greeter:blossom_realm` noise-settings profile rather than directly referencing the Overworld. The profile is derived from the 1.21.10 vanilla amplified terrain router, with a moderated density amplitude, lower mountain fade ceiling, and a slightly raised sea level. It preserves the vanilla cave/aquifer router and biome surface rules as a compatibility baseline.
 - **Blossom Realm** — a separate dimension with climate-driven biome distribution:
   - **Blossom Grove** — warm, humid cherry-blossom woodland.
   - **Starlit Meadow** — open flowered grassland with bees and small grazing animals.
@@ -71,6 +72,7 @@ These checks verify resource structure and compilation. They do not replace an i
 
 ## Version history
 
+- **1.6.3-alpha.1** — independent Blossom Realm noise-settings profile with a moderated amplified highland shape, lower mountain fade ceiling, and raised sea level.
 - **1.6.2-alpha.1** — rare natural Wisp spawns, correct wild/tamed despawn persistence, Moonpetal Crystal Ore and shard, underground ore generation across the three realm biomes, and expanded CI resource-graph validation.
 - **1.6.1-alpha.1** — tameable Wisp companion AI, owner follow/sit/feed interactions, hover and tail animation, three climate-driven Blossom Realm biomes, aquatic flora/fauna, craftable bidirectional Portal Stone, safe landing search, stronger resource validation.
 - **1.6.0-alpha.1** — Blossom Realm foundation, safe Stardust drop event, Wisp movement/light cleanup, Core use fixes, localized commands, CI resource checks.
