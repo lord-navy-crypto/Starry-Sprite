@@ -1,6 +1,7 @@
 package com.linyu.greeter.block;
 
 import com.linyu.greeter.command.BlossomCommands;
+import com.linyu.greeter.teleport.BlossomTeleportService;
 import net.minecraft.block.TransparentBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
@@ -12,15 +13,12 @@ import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 
-import java.util.Set;
-
 /**
- * A craftable, bidirectional travel anchor for the Blossom Realm.
- * It never replaces terrain or builds a portal frame; right-clicking it
- * safely transfers the player to the other dimension.
+ * A craftable, bidirectional travel anchor between the Overworld and Blossom Realm.
+ * It never replaces terrain or builds a portal frame; right-clicking it safely
+ * transfers the player only when a verified landing location exists.
  */
 public class BlossomPortalStoneBlock extends TransparentBlock {
     public BlossomPortalStoneBlock(Settings settings) {
@@ -45,7 +43,7 @@ public class BlossomPortalStoneBlock extends TransparentBlock {
         if (sourceWorld.getRegistryKey().equals(BlossomCommands.BLOSSOM_REALM_KEY)) {
             destination = server.getOverworld();
             preferred = destination.getSpawnPoint().getPos();
-        } else {
+        } else if (sourceWorld.getRegistryKey().equals(server.getOverworld().getRegistryKey())) {
             destination = server.getWorld(BlossomCommands.BLOSSOM_REALM_KEY);
             if (destination == null) {
                 serverPlayer.sendMessage(
@@ -55,15 +53,26 @@ public class BlossomPortalStoneBlock extends TransparentBlock {
                 return ActionResult.SUCCESS;
             }
             preferred = BlockPos.ORIGIN;
+        } else {
+            serverPlayer.sendMessage(
+                    Text.translatable("message.linyu-greeter.portal.invalid_dimension"),
+                    true
+            );
+            return ActionResult.SUCCESS;
         }
 
-        BlockPos landing = findSafeLanding(destination, preferred);
+        BlockPos landing = BlossomTeleportService.findSafeLanding(destination, preferred);
+        if (landing == null) {
+            serverPlayer.sendMessage(Text.translatable("message.linyu-greeter.portal.failed"), true);
+            return ActionResult.SUCCESS;
+        }
+
         boolean moved = serverPlayer.teleport(
                 destination,
                 landing.getX() + 0.5,
                 landing.getY(),
                 landing.getZ() + 0.5,
-                Set.of(),
+                java.util.Set.of(),
                 serverPlayer.getYaw(),
                 serverPlayer.getPitch(),
                 true
@@ -102,34 +111,5 @@ public class BlossomPortalStoneBlock extends TransparentBlock {
                 : "message.linyu-greeter.portal.return";
         serverPlayer.sendMessage(Text.translatable(messageKey), true);
         return ActionResult.SUCCESS;
-    }
-
-    private static BlockPos findSafeLanding(ServerWorld world, BlockPos preferred) {
-        for (int radius = 0; radius <= 12; radius++) {
-            for (int dx = -radius; dx <= radius; dx++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    if (radius > 0 && Math.max(Math.abs(dx), Math.abs(dz)) != radius) {
-                        continue;
-                    }
-
-                    int x = preferred.getX() + dx;
-                    int z = preferred.getZ() + dz;
-                    BlockPos column = new BlockPos(x, world.getBottomY(), z);
-                    int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, column);
-                    BlockPos feet = new BlockPos(x, y, z);
-                    BlockPos floor = feet.down();
-
-                    if (world.getBlockState(floor).isSolidBlock(world, floor)
-                            && world.getFluidState(feet).isEmpty()
-                            && world.getBlockState(feet).isAir()
-                            && world.getBlockState(feet.up()).isAir()) {
-                        return feet;
-                    }
-                }
-            }
-        }
-
-        int fallbackY = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, preferred) + 1;
-        return new BlockPos(preferred.getX(), fallbackY, preferred.getZ());
     }
 }
