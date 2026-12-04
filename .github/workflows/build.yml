@@ -107,6 +107,43 @@ jobs:
           if len(set(biome_ids)) != len(biome_ids):
               raise SystemExit("Blossom Realm contains duplicate biome entries.")
 
+          portal_resources = [
+              root / "assets/linyu-greeter/blockstates/blossom_portal_stone.json",
+              root / "assets/linyu-greeter/models/block/blossom_portal_stone.json",
+              root / "assets/linyu-greeter/models/item/blossom_portal_stone.json",
+              root / "data/linyu-greeter/recipe/blossom_portal_stone.json",
+              root / "data/linyu-greeter/loot_table/blocks/blossom_portal_stone.json",
+          ]
+          missing_portal = [str(path) for path in portal_resources if not path.is_file()]
+          if missing_portal:
+              raise SystemExit("Missing Blossom Portal Stone resources: " + ", ".join(missing_portal))
+
+          with (root / "assets/linyu-greeter/blockstates/blossom_portal_stone.json").open(encoding="utf-8") as stream:
+              blockstate = json.load(stream)
+          block_model = blockstate.get("variants", {}).get("", {}).get("model")
+          if block_model != "linyu-greeter:block/blossom_portal_stone":
+              raise SystemExit(f"Unexpected Blossom Portal Stone block model: {block_model}")
+
+          with (root / "assets/linyu-greeter/models/item/blossom_portal_stone.json").open(encoding="utf-8") as stream:
+              item_model = json.load(stream)
+          if item_model.get("parent") != "linyu-greeter:block/blossom_portal_stone":
+              raise SystemExit("Blossom Portal Stone item model does not reference its block model.")
+
+          with (root / "data/linyu-greeter/recipe/blossom_portal_stone.json").open(encoding="utf-8") as stream:
+              portal_recipe = json.load(stream)
+          if portal_recipe.get("result", {}).get("id") != "linyu-greeter:blossom_portal_stone":
+              raise SystemExit("Blossom Portal Stone recipe result is invalid.")
+
+          with (root / "data/linyu-greeter/loot_table/blocks/blossom_portal_stone.json").open(encoding="utf-8") as stream:
+              portal_loot = json.load(stream)
+          loot_names = [
+              entry.get("name")
+              for pool in portal_loot.get("pools", [])
+              for entry in pool.get("entries", [])
+          ]
+          if "linyu-greeter:blossom_portal_stone" not in loot_names:
+              raise SystemExit("Blossom Portal Stone does not drop itself.")
+
           vanilla_loot_dir = root / "data/minecraft/loot_table/blocks"
           vanilla_overrides = list(vanilla_loot_dir.glob("*.json")) if vanilla_loot_dir.exists() else []
           if vanilla_overrides:
