@@ -1,7 +1,7 @@
 package com.linyu.greeter.block;
 
 import com.linyu.greeter.command.BlossomCommands;
-import net.minecraft.block.Block;
+import net.minecraft.block.GlassBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
@@ -9,7 +9,6 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
@@ -22,7 +21,7 @@ import java.util.Set;
  * It never replaces terrain or builds a portal frame; right-clicking it
  * safely transfers the player to the other dimension.
  */
-public class BlossomPortalStoneBlock extends Block {
+public class BlossomPortalStoneBlock extends GlassBlock {
     public BlossomPortalStoneBlock(Settings settings) {
         super(settings);
     }
