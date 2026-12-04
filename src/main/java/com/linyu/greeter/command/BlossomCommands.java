@@ -75,7 +75,7 @@ public final class BlossomCommands {
     private static int returnToOverworld(ServerCommandSource source) throws CommandSyntaxException {
         ServerPlayerEntity player = source.getPlayerOrThrow();
         ServerWorld destination = source.getServer().getOverworld();
-        BlockPos spawn = destination.getSpawnPos();
+        BlockPos spawn = destination.getSpawnPoint().getPos();
         int safeY = destination.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, spawn) + 1;
 
         boolean moved = player.teleport(
