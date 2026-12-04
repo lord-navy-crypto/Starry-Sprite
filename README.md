@@ -1,6 +1,6 @@
 # Starry Sprite — 星辰精灵
 
-**Development version:** `1.6.1-alpha.1`  
+**Development version:** `1.6.2-alpha.1`  
 **Minecraft:** Java Edition 1.21.10 · **Fabric** · **Java 21**
 
 A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi-biome Blossom Realm.
@@ -9,14 +9,16 @@ A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi
 
 - **Stardust** — a bonus drop from player-mined stone and deepslate (1/8 chance). The drop is injected through Fabric's block-break event; vanilla loot tables are not replaced.
 - **Stardust Core** — craft one from 9 Stardust. When used below full health, it restores 4 health points and grants 5 seconds of Regeneration. It has a short cooldown and is not consumed in Creative mode.
-- **Stardust Wisp** — a persistent flying companion with a 6-heart health pool, soft particle trail, and gentle hover/tail animation.
+- **Stardust Wisp** — a flying companion with a 6-heart health pool, soft particle trail, and gentle hover/tail animation.
   - Feed Stardust to a wild Wisp for a 1-in-3 chance to tame it.
   - Right-click a tamed Wisp with an empty hand to toggle sitting.
   - Its owner can feed Stardust to restore health.
   - Tamed Wisps follow their owner; wild Wisps wander independently.
-  - Wild Wisps are currently obtained through the spawn egg; natural biome spawning is deferred until spawn density and restrictions are tuned.
+  - Wild Wisps can rarely spawn in Blossom Grove and Starlit Meadow (single-entity groups, low spawn weight); they are not added to Moonpetal Lake.
+  - Wild Wisps are allowed to despawn naturally. Tamed companions are marked persistent so they remain with their owners.
   - The Wisp no longer places temporary Light blocks in the world, avoiding orphaned world edits after unload or death.
 - **Blossom Portal Stone** — craft it from Stardust, Cherry Planks, and an Amethyst Shard. Place it and right-click to travel between the Overworld and Blossom Realm. It searches for a safe landing surface near the destination and uses cherry-petal particles during travel.
+- **Moonpetal Crystal Ore** — a rare underground ore placed between Y=-48 and Y=24 in all three Blossom Realm biomes. It replaces stone and deepslate ore-replaceable blocks and drops Moonpetal Shards.
 - **Blossom Realm** — a separate dimension with climate-driven biome distribution:
   - **Blossom Grove** — warm, humid cherry-blossom woodland.
   - **Starlit Meadow** — open flowered grassland with bees and small grazing animals.
@@ -69,6 +71,7 @@ These checks verify resource structure and compilation. They do not replace an i
 
 ## Version history
 
+- **1.6.2-alpha.1** — rare natural Wisp spawns, correct wild/tamed despawn persistence, Moonpetal Crystal Ore and shard, underground ore generation across the three realm biomes, and expanded CI resource-graph validation.
 - **1.6.1-alpha.1** — tameable Wisp companion AI, owner follow/sit/feed interactions, hover and tail animation, three climate-driven Blossom Realm biomes, aquatic flora/fauna, craftable bidirectional Portal Stone, safe landing search, stronger resource validation.
 - **1.6.0-alpha.1** — Blossom Realm foundation, safe Stardust drop event, Wisp movement/light cleanup, Core use fixes, localized commands, CI resource checks.
 - **1.5.3** — Stardust Wisp, Stardust Core recipe, spawn egg, and initial item/entity resources.
