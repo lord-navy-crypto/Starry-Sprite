@@ -90,7 +90,10 @@ jobs:
           for biome_id, expected_top in surface_expectations.items():
               matches = [
                   rule for rule in surface_sequence
-                  if biome_id in rule.get("if_true", {}).get("biome", {}).get("biome_is", [])
+                  if (
+                      rule.get("if_true", {}).get("type") == "minecraft:biome"
+                      and biome_id in rule.get("if_true", {}).get("biome_is", [])
+                  )
               ]
               if len(matches) != 1:
                   raise SystemExit(f"Expected exactly one custom surface rule for {biome_id}, found {len(matches)}.")
