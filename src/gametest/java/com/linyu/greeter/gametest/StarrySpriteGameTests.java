@@ -76,7 +76,16 @@ public class StarrySpriteGameTests {
     @GameTest(skyAccess = true)
     public void wildWispBecomesPersistentOnlyAfterTaming(TestContext context) {
         context.setBlockState(4, 1, 4, Blocks.STONE);
-        StardustWispEntity wisp = context.spawnMob(ModEntities.WISP, 4, 2, 4);
+        BlockPos spawnPos = context.getAbsolutePos(new BlockPos(4, 2, 4));
+        StardustWispEntity wisp = ModEntities.WISP.spawn(
+                context.getWorld(),
+                spawnPos,
+                SpawnReason.NATURAL
+        );
+        if (wisp == null) {
+            context.throwGameTestException("The Wisp should spawn naturally above the test floor.");
+            return;
+        }
 
         context.assertFalse(
                 wisp.isPersistent(),
