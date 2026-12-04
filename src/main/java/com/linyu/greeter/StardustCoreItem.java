@@ -25,12 +25,11 @@ public class StardustCoreItem extends Item {
         if (!world.isClient()) {
             user.heal(4.0F);
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 100, 0));
+            user.getItemCooldownManager().set(stack, 20);
 
             if (!user.getAbilities().creativeMode) {
                 stack.decrement(1);
             }
-
-            user.getItemCooldownManager().set(stack, 20);
         }
 
         return ActionResult.SUCCESS;
