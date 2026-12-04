@@ -217,6 +217,41 @@ jobs:
           if wisp_source.count("setPersistent()") != 1:
               raise SystemExit("Only the successful taming path may mark a Wisp persistent.")
 
+          # Runtime contracts: natural Wisp spawning and shared safe dimension travel.
+          entity_source = Path("src/main/java/com/linyu/greeter/entity/ModEntities.java").read_text(encoding="utf-8")
+          if "FabricEntityType.Builder.createMob" not in entity_source:
+              raise SystemExit("Stardust Wisp must use Fabric's mob builder for spawn restriction registration.")
+          if "SpawnLocationTypes.ON_GROUND" not in entity_source:
+              raise SystemExit("Stardust Wisp must register an ON_GROUND spawn restriction.")
+          if "Heightmap.Type.MOTION_BLOCKING_NO_LEAVES" not in entity_source:
+              raise SystemExit("Stardust Wisp spawn restriction must use the no-leaves motion-blocking heightmap.")
+          for required_spawn_guard in ("Blocks.MAGMA_BLOCK", "Blocks.CAMPFIRE", "Blocks.SOUL_CAMPFIRE", "Blocks.CACTUS"):
+              if required_spawn_guard not in entity_source:
+                  raise SystemExit(f"Stardust Wisp safe spawn predicate is missing {required_spawn_guard}.")
+
+          teleport_source = Path("src/main/java/com/linyu/greeter/teleport/BlossomTeleportService.java").read_text(encoding="utf-8")
+          portal_source = Path("src/main/java/com/linyu/greeter/block/BlossomPortalStoneBlock.java").read_text(encoding="utf-8")
+          command_source = Path("src/main/java/com/linyu/greeter/command/BlossomCommands.java").read_text(encoding="utf-8")
+          if "return null;" not in teleport_source:
+              raise SystemExit("Safe landing search must fail closed when no valid location exists.")
+          if "BlossomTeleportService.findSafeLanding" not in portal_source or "BlossomTeleportService.findSafeLanding" not in command_source:
+              raise SystemExit("Portal and Blossom commands must share the same safe landing validator.")
+          if "message.linyu-greeter.portal.invalid_dimension" not in portal_source:
+              raise SystemExit("Portal stones must reject unsupported source dimensions.")
+
+          # Server GameTests are part of the build, not a manual-only test target.
+          gametest_metadata_path = Path("src/gametest/resources/fabric.mod.json")
+          gametest_source_path = Path("src/gametest/java/com/linyu/greeter/gametest/StarrySpriteGameTests.java")
+          build_source = Path("build.gradle").read_text(encoding="utf-8")
+          if not gametest_metadata_path.is_file() or not gametest_source_path.is_file():
+              raise SystemExit("Missing Starry Sprite GameTest source set or metadata.")
+          with gametest_metadata_path.open(encoding="utf-8") as stream:
+              gametest_metadata = json.load(stream)
+          if "com.linyu.greeter.gametest.StarrySpriteGameTests" not in gametest_metadata.get("entrypoints", {}).get("fabric-gametest", []):
+              raise SystemExit("Starry Sprite server GameTest entrypoint is not registered.")
+          if "enableGameTests = true" not in build_source or 'modId = "linyu-greeter-test"' not in build_source:
+              raise SystemExit("Gradle must enable the Starry Sprite server GameTest source set.")
+
           # Moonpetal ore resource graph: blockstate -> model, placed feature -> configured feature,
           # biome feature step -> placed feature, and block loot -> shard.
           ore_resources = [
@@ -303,6 +338,17 @@ jobs:
 
       - name: Build mod
         run: gradle build --no-daemon
+
+      - name: Upload GameTest reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linyu-greeter-gametest-reports
+          path: |
+            build/test-results/**
+            build/reports/**
+            build/gametest/**
+          if-no-files-found: ignore
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
