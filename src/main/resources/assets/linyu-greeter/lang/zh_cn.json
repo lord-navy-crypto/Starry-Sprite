@@ -14,5 +14,6 @@
   "message.linyu-greeter.portal.enter": "星尘环绕，你已抵达绽花境。",
   "message.linyu-greeter.portal.return": "你已通过绽花传送石返回主世界。",
   "block.linyu-greeter.moonpetal_crystal_ore": "月瓣星晶矿",
-  "item.linyu-greeter.moonpetal_shard": "月瓣晶片"
+  "item.linyu-greeter.moonpetal_shard": "月瓣晶片",
+  "message.linyu-greeter.portal.invalid_dimension": "这座传送石只能连接主世界与绽花领域。"
 }
