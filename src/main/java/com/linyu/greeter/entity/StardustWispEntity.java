@@ -80,7 +80,7 @@ public class StardustWispEntity extends TameableEntity {
     }
 
     @Override
-    protected ActionResult interactMob(PlayerEntity player, Hand hand) {
+    public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack stack = player.getStackInHand(hand);
         World world = this.getEntityWorld();
 
