@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "linyu-greeter",
+  "version": "${version}",
+  "name": "星尘物语 Stardust Tale",
+  "description": "星尘、星核与星尘精灵 —— 林雨给枫叶做的第一个世界插件。",
+  "authors": [
+    "LinYu"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.linyu.greeter.GreeterMod"
+    ],
+    "client": [
+      "com.linyu.greeter.client.GreeterClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~1.21.10",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
