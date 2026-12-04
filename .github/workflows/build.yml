@@ -80,6 +80,30 @@ jobs:
           if noise_settings.get("surface_rule", {}).get("type") != "minecraft:sequence":
               raise SystemExit("Blossom Realm noise settings must retain a valid surface-rule sequence.")
 
+          # Each custom biome receives its own top-surface material and steep exposed slopes.
+          surface_expectations = {
+              "linyu-greeter:blossom_grove": "minecraft:moss_block",
+              "linyu-greeter:starlit_meadow": "minecraft:grass_block",
+              "linyu-greeter:moonpetal_lake": "minecraft:sand",
+          }
+          surface_sequence = noise_settings["surface_rule"].get("sequence", [])
+          for biome_id, expected_top in surface_expectations.items():
+              matches = [
+                  rule for rule in surface_sequence
+                  if biome_id in rule.get("if_true", {}).get("biome", {}).get("biome_is", [])
+              ]
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected exactly one custom surface rule for {biome_id}, found {len(matches)}.")
+              nested = matches[0].get("then_run", {}).get("sequence", [])
+              block_names = [
+                  node.get("then_run", {}).get("result_state", {}).get("Name")
+                  for node in nested
+              ]
+              if expected_top not in block_names:
+                  raise SystemExit(f"{biome_id} surface rule is missing its intended top block {expected_top}.")
+              if not any(node.get("if_true", {}).get("type") == "minecraft:steep" for node in nested):
+                  raise SystemExit(f"{biome_id} surface rule must expose stone on steep slopes.")
+
           source = dimension.get("generator", {}).get("biome_source", {})
           source_type = source.get("type")
           biome_ids = []
