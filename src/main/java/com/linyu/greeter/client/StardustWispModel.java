@@ -48,13 +48,13 @@ public class StardustWispModel extends EntityModel<StardustWispRenderState> {
         super.setAngles(state);
 
         float phase = state.age * 0.12F;
-        float floatAmplitude = state.sitting ? 0.35F : 1.2F;
-        float tailAmplitude = state.sitting ? 0.16F : 0.42F;
+        float floatAmplitude = state.sitting ? 0.35F : (state.tamed ? 1.35F : 1.2F);
+        float tailAmplitude = state.sitting ? 0.16F : (state.tamed ? 0.52F : 0.42F);
 
         // Soft hover, a small body sway, and a more expressive trailing tail.
         this.wisp.pivotY = 16.0F + (float) Math.sin(phase) * floatAmplitude;
         this.body.yaw = (float) Math.sin(phase * 0.65F) * 0.12F;
-        this.body.roll = (float) Math.sin(phase) * 0.055F;
+        this.body.roll = (float) Math.sin(phase) * (state.tamed ? 0.075F : 0.055F);
         this.tail.yaw = (float) Math.sin(phase * 0.9F) * tailAmplitude;
         this.tail.pitch = (float) Math.cos(phase * 0.8F) * (state.sitting ? 0.06F : 0.16F);
     }
