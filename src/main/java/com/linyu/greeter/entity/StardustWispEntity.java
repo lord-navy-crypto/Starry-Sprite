@@ -34,8 +34,8 @@ import net.minecraft.world.World;
  */
 public class StardustWispEntity extends TameableEntity {
     private static final int WANDER_INTERVAL = 50;
-    private static final int PARTICLE_INTERVAL = 5;
-    private static final int PETAL_INTERVAL = 7;
+    private static final int PARTICLE_INTERVAL = 8;
+    private static final int PETAL_INTERVAL = 12;
     private static final int HEART_INTERVAL = 80;
 
     public StardustWispEntity(EntityType<? extends StardustWispEntity> type, World world) {
