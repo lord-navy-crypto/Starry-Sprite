@@ -4,8 +4,45 @@
     "type": "minecraft:noise",
     "settings": "minecraft:overworld",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "linyu-greeter:blossom_grove"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "linyu-greeter:blossom_grove",
+          "parameters": {
+            "temperature": [0.15, 1.0],
+            "humidity": [0.15, 1.0],
+            "continentalness": [-0.19, 1.0],
+            "erosion": [-1.0, 1.0],
+            "weirdness": [-1.0, 1.0],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "linyu-greeter:starlit_meadow",
+          "parameters": {
+            "temperature": [-0.4, 0.7],
+            "humidity": [-1.0, 0.15],
+            "continentalness": [-0.19, 1.0],
+            "erosion": [-1.0, 1.0],
+            "weirdness": [-1.0, 1.0],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "linyu-greeter:moonpetal_lake",
+          "parameters": {
+            "temperature": [-0.45, 0.7],
+            "humidity": [0.15, 1.0],
+            "continentalness": [-1.2, -0.19],
+            "erosion": [-1.0, 1.0],
+            "weirdness": [-1.0, 1.0],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
     }
   }
 }
