@@ -1,10 +1,11 @@
 package com.linyu.greeter.block;
 
 import com.linyu.greeter.command.BlossomCommands;
-import net.minecraft.block.GlassBlock;
+import net.minecraft.block.TransparentBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
@@ -21,7 +22,7 @@ import java.util.Set;
  * It never replaces terrain or builds a portal frame; right-clicking it
  * safely transfers the player to the other dimension.
  */
-public class BlossomPortalStoneBlock extends GlassBlock {
+public class BlossomPortalStoneBlock extends TransparentBlock {
     public BlossomPortalStoneBlock(Settings settings) {
         super(settings);
     }
@@ -37,14 +38,15 @@ public class BlossomPortalStoneBlock extends GlassBlock {
             return ActionResult.PASS;
         }
 
+        MinecraftServer server = sourceWorld.getServer();
         ServerWorld destination;
         BlockPos preferred;
 
         if (sourceWorld.getRegistryKey().equals(BlossomCommands.BLOSSOM_REALM_KEY)) {
-            destination = serverPlayer.getServer().getOverworld();
+            destination = server.getOverworld();
             preferred = destination.getSpawnPoint().getPos();
         } else {
-            destination = serverPlayer.getServer().getWorld(BlossomCommands.BLOSSOM_REALM_KEY);
+            destination = server.getWorld(BlossomCommands.BLOSSOM_REALM_KEY);
             if (destination == null) {
                 serverPlayer.sendMessage(
                         Text.translatable("message.linyu-greeter.portal.unavailable"),
