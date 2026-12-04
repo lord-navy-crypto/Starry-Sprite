@@ -7,6 +7,7 @@ import com.linyu.greeter.event.StardustDropHandler;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.Block;
+import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
@@ -36,6 +37,12 @@ public class GreeterMod implements ModInitializer {
             RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(MOD_ID, "blossom_portal_stone"));
     public static final RegistryKey<Item> BLOSSOM_PORTAL_ITEM_KEY =
             RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "blossom_portal_stone"));
+    public static final RegistryKey<Block> MOONPETAL_ORE_KEY =
+            RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(MOD_ID, "moonpetal_crystal_ore"));
+    public static final RegistryKey<Item> MOONPETAL_ORE_ITEM_KEY =
+            RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "moonpetal_crystal_ore"));
+    public static final RegistryKey<Item> MOONPETAL_SHARD_KEY =
+            RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "moonpetal_shard"));
 
     public static final Item STARDUST = new Item(new Item.Settings().registryKey(STARDUST_KEY));
     public static final Item STARDUST_CORE =
@@ -49,6 +56,17 @@ public class GreeterMod implements ModInitializer {
     );
     public static final Item BLOSSOM_PORTAL_ITEM =
             new BlockItem(BLOSSOM_PORTAL_BLOCK, new Item.Settings().registryKey(BLOSSOM_PORTAL_ITEM_KEY));
+    public static final Block MOONPETAL_CRYSTAL_ORE = new Block(
+            net.minecraft.block.AbstractBlock.Settings.create()
+                    .registryKey(MOONPETAL_ORE_KEY)
+                    .strength(3.0F, 3.0F)
+                    .requiresTool()
+                    .sounds(BlockSoundGroup.AMETHYST_BLOCK)
+    );
+    public static final Item MOONPETAL_CRYSTAL_ORE_ITEM =
+            new BlockItem(MOONPETAL_CRYSTAL_ORE, new Item.Settings().registryKey(MOONPETAL_ORE_ITEM_KEY));
+    public static final Item MOONPETAL_SHARD =
+            new Item(new Item.Settings().registryKey(MOONPETAL_SHARD_KEY));
 
     public static final RegistryKey<ItemGroup> GROUP_KEY =
             RegistryKey.of(RegistryKeys.ITEM_GROUP, Identifier.of(MOD_ID, "group"));
@@ -61,6 +79,9 @@ public class GreeterMod implements ModInitializer {
         Registry.register(Registries.ITEM, STARDUST_CORE_KEY, STARDUST_CORE);
         Registry.register(Registries.BLOCK, BLOSSOM_PORTAL_BLOCK_KEY, BLOSSOM_PORTAL_BLOCK);
         Registry.register(Registries.ITEM, BLOSSOM_PORTAL_ITEM_KEY, BLOSSOM_PORTAL_ITEM);
+        Registry.register(Registries.BLOCK, MOONPETAL_ORE_KEY, MOONPETAL_CRYSTAL_ORE);
+        Registry.register(Registries.ITEM, MOONPETAL_ORE_ITEM_KEY, MOONPETAL_CRYSTAL_ORE_ITEM);
+        Registry.register(Registries.ITEM, MOONPETAL_SHARD_KEY, MOONPETAL_SHARD);
 
         Item wispEgg = new SpawnEggItem(new Item.Settings()
                 .registryKey(WISP_EGG_KEY)
@@ -75,6 +96,8 @@ public class GreeterMod implements ModInitializer {
                     entries.add(STARDUST_CORE);
                     entries.add(wispEgg);
                     entries.add(BLOSSOM_PORTAL_ITEM);
+                    entries.add(MOONPETAL_CRYSTAL_ORE_ITEM);
+                    entries.add(MOONPETAL_SHARD);
                 })
                 .build();
         Registry.register(Registries.ITEM_GROUP, GROUP_KEY, group);
@@ -82,6 +105,6 @@ public class GreeterMod implements ModInitializer {
         StardustDropHandler.register();
         BlossomCommands.register();
 
-        LOGGER.info("[Starry Sprite] Stardust items, Wisp, Blossom Portal Stone, and Blossom Realm registered.");
+        LOGGER.info("[Starry Sprite] Stardust items, Wisp, Blossom Portal Stone, Moonpetal Crystal Ore, and Blossom Realm registered.");
     }
 }
