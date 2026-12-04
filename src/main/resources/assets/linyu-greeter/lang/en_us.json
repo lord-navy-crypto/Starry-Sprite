@@ -1,4 +1,11 @@
 {
   "item.linyu-greeter.stardust": "Stardust",
-  "item.linyu-greeter.stardust_core": "Stardust Core"
+  "item.linyu-greeter.stardust_core": "Stardust Core",
+  "item.linyu-greeter.stardust_wisp_spawn_egg": "Stardust Wisp Spawn Egg",
+  "entity.linyu-greeter.stardust_wisp": "Stardust Wisp",
+  "itemGroup.linyu-greeter.group": "Starry Sprite",
+  "commands.linyu-greeter.blossom.unavailable": "The Blossom Realm is not loaded. Check that its world data is enabled, then rejoin the world.",
+  "commands.linyu-greeter.blossom.enter": "Welcome to the Blossom Realm. May the starlight guide you!",
+  "commands.linyu-greeter.blossom.return": "You have returned to the Overworld.",
+  "commands.linyu-greeter.blossom.failed": "Teleportation failed. Please try again."
 }
