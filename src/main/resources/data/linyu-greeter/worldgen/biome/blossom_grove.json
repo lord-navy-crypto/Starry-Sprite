@@ -113,6 +113,12 @@
         "maxCount": 4,
         "minCount": 2,
         "weight": 2
+      },
+      {
+        "type": "linyu-greeter:stardust_wisp",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "misc": [],
