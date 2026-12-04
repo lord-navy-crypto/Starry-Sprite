@@ -86,7 +86,10 @@ jobs:
               "linyu-greeter:starlit_meadow": "minecraft:grass_block",
               "linyu-greeter:moonpetal_lake": "minecraft:sand",
           }
-          surface_sequence = noise_settings["surface_rule"].get("sequence", [])
+          root_surface_sequence = noise_settings["surface_rule"].get("sequence", [])
+          if len(root_surface_sequence) < 2:
+              raise SystemExit("Blossom Realm surface rules are missing the above-surface stage.")
+          surface_sequence = root_surface_sequence[1].get("then_run", {}).get("sequence", [])
           for biome_id, expected_top in surface_expectations.items():
               matches = [
                   rule for rule in surface_sequence
