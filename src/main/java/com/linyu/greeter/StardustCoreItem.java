@@ -30,7 +30,7 @@ public class StardustCoreItem extends Item {
                 stack.decrement(1);
             }
 
-            user.getItemCooldownManager().set(this, 20);
+            user.getItemCooldownManager().set(stack, 20);
         }
 
         return ActionResult.SUCCESS;
