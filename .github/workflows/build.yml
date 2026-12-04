@@ -28,17 +28,31 @@ jobs:
         with:
           gradle-version: "8.14"
 
-      - name: Validate resource JSON
+      - name: Validate resource JSON and mod compatibility
         run: |
           python3 - <<'PY'
           import json
           from pathlib import Path
 
-          files = sorted(Path("src/main/resources").rglob("*.json"))
+          root = Path("src/main/resources")
+          files = sorted(root.rglob("*.json"))
           for path in files:
               with path.open(encoding="utf-8") as stream:
                   json.load(stream)
-          print(f"Validated {len(files)} JSON resource files.")
+
+          required = [
+              root / "data/linyu-greeter/dimension/blossom_realm.json",
+              root / "data/linyu-greeter/worldgen/biome/blossom_grove.json",
+          ]
+          missing = [str(path) for path in required if not path.is_file()]
+          if missing:
+              raise SystemExit("Missing required Blossom Realm resources: " + ", ".join(missing))
+
+          vanilla_overrides = list((root / "data/minecraft/loot_table/blocks").glob("*.json")) if (root / "data/minecraft/loot_table/blocks").exists() else []
+          if vanilla_overrides:
+              raise SystemExit("Do not replace vanilla block loot tables: " + ", ".join(map(str, vanilla_overrides)))
+
+          print(f"Validated {len(files)} JSON resource files and Blossom Realm resources.")
           PY
 
       - name: Build mod
