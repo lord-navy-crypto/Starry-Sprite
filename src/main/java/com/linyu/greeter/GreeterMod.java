@@ -41,7 +41,7 @@ public class GreeterMod implements ModInitializer {
     public static final Item STARDUST_CORE =
             new StardustCoreItem(new Item.Settings().registryKey(STARDUST_CORE_KEY).maxCount(16).rarity(Rarity.RARE));
     public static final Block BLOSSOM_PORTAL_BLOCK = new BlossomPortalStoneBlock(
-            new Block.Settings()
+            net.minecraft.block.AbstractBlock.Settings.create()
                     .registryKey(BLOSSOM_PORTAL_BLOCK_KEY)
                     .strength(0.5F)
                     .nonOpaque()
