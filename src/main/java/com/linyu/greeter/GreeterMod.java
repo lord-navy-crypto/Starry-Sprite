@@ -1,6 +1,8 @@
 package com.linyu.greeter;
 
+import com.linyu.greeter.command.BlossomCommands;
 import com.linyu.greeter.entity.ModEntities;
+import com.linyu.greeter.event.StardustDropHandler;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.Item;
@@ -42,14 +44,13 @@ public class GreeterMod implements ModInitializer {
         Registry.register(Registries.ITEM, STARDUST_KEY, STARDUST);
         Registry.register(Registries.ITEM, STARDUST_CORE_KEY, STARDUST_CORE);
 
-
         Item wispEgg = new SpawnEggItem(new Item.Settings()
                 .registryKey(WISP_EGG_KEY)
                 .spawnEgg(ModEntities.WISP));
         Registry.register(Registries.ITEM, WISP_EGG_KEY, wispEgg);
 
         ItemGroup group = FabricItemGroup.builder()
-                .displayName(Text.literal("林雨实验"))
+                .displayName(Text.translatable("itemGroup.linyu-greeter.group"))
                 .icon(() -> new ItemStack(STARDUST))
                 .entries((ctx, entries) -> {
                     entries.add(STARDUST);
@@ -59,6 +60,9 @@ public class GreeterMod implements ModInitializer {
                 .build();
         Registry.register(Registries.ITEM_GROUP, GROUP_KEY, group);
 
-        LOGGER.info("[林雨] linyu-greeter 已加载 —— 星尘与精灵已注入");
+        StardustDropHandler.register();
+        BlossomCommands.register();
+
+        LOGGER.info("[Starry Sprite] Stardust items, Wisp, and Blossom Realm registered.");
     }
 }
