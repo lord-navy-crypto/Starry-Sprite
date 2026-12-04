@@ -2,6 +2,7 @@ package com.linyu.greeter.gametest;
 
 import com.linyu.greeter.GreeterMod;
 import com.linyu.greeter.entity.ModEntities;
+import com.linyu.greeter.entity.StardustWispEntity;
 import com.linyu.greeter.teleport.BlossomTeleportService;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.block.Blocks;
