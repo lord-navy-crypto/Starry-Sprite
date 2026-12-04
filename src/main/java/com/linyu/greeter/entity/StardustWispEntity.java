@@ -73,12 +73,12 @@ public class StardustWispEntity extends PathAwareEntity {
                 targetY = Math.min(targetY, groundY + 8.0);
                 this.getNavigation().startMovingTo(dx, targetY, dz, 1.0);
             }
-            if (this.age % 2 == 0) {
-                server.spawnParticles(ParticleTypes.FIREFLY,
+            if (this.age % 3 == 0) {
+                server.spawnParticles(ParticleTypes.END_ROD,
                         this.getX() + (this.random.nextDouble() - 0.5) * 0.9,
                         this.getY() + 0.3 + this.random.nextDouble() * 0.7,
                         this.getZ() + (this.random.nextDouble() - 0.5) * 0.9,
-                        3, 0.03, 0.03, 0.03, 0.0);
+                        2, 0.02, 0.02, 0.02, 0.01);
             }
             if (night) {
                 net.minecraft.util.math.BlockPos here = this.getBlockPos();
