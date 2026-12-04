@@ -148,12 +148,111 @@ jobs:
           if "linyu-greeter:blossom_portal_stone" not in loot_names:
               raise SystemExit("Blossom Portal Stone does not drop itself.")
 
+          # Wisp ecology: only the two intended land biomes may add rare wild Wisps.
+          wisp_spawn_expectations = {
+              "blossom_grove": True,
+              "starlit_meadow": True,
+              "moonpetal_lake": False,
+          }
+          for biome_name, should_spawn in wisp_spawn_expectations.items():
+              biome_path = root / f"data/linyu-greeter/worldgen/biome/{biome_name}.json"
+              with biome_path.open(encoding="utf-8") as stream:
+                  biome = json.load(stream)
+              wisp_entries = [
+                  spawn for spawn in biome.get("spawners", {}).get("creature", [])
+                  if spawn.get("type") == "linyu-greeter:stardust_wisp"
+              ]
+              if should_spawn:
+                  if len(wisp_entries) != 1:
+                      raise SystemExit(f"{biome_name} must define exactly one Wisp spawn entry.")
+                  wisp = wisp_entries[0]
+                  if (wisp.get("weight"), wisp.get("minCount"), wisp.get("maxCount")) != (1, 1, 1):
+                      raise SystemExit(f"{biome_name} Wisp spawns must remain rare and single-entity: {wisp}")
+              elif wisp_entries:
+                  raise SystemExit(f"Stardust Wisps must not spawn in {biome_name}.")
+
+          # Moonpetal ore resource graph: blockstate -> model, placed feature -> configured feature,
+          # biome feature step -> placed feature, and block loot -> shard.
+          ore_resources = [
+              root / "assets/linyu-greeter/blockstates/moonpetal_crystal_ore.json",
+              root / "assets/linyu-greeter/models/block/moonpetal_crystal_ore.json",
+              root / "assets/linyu-greeter/models/item/moonpetal_crystal_ore.json",
+              root / "assets/linyu-greeter/items/moonpetal_crystal_ore.json",
+              root / "assets/linyu-greeter/models/item/moonpetal_shard.json",
+              root / "assets/linyu-greeter/items/moonpetal_shard.json",
+              root / "data/linyu-greeter/loot_table/blocks/moonpetal_crystal_ore.json",
+              root / "data/linyu-greeter/worldgen/configured_feature/moonpetal_crystal_ore.json",
+              root / "data/linyu-greeter/worldgen/placed_feature/moonpetal_crystal_ore.json",
+              root / "data/minecraft/tags/block/mineable/pickaxe.json",
+          ]
+          missing_ore = [str(path) for path in ore_resources if not path.is_file()]
+          if missing_ore:
+              raise SystemExit("Missing Moonpetal ore resources: " + ", ".join(missing_ore))
+
+          with (root / "assets/linyu-greeter/blockstates/moonpetal_crystal_ore.json").open(encoding="utf-8") as stream:
+              ore_blockstate = json.load(stream)
+          if ore_blockstate.get("variants", {}).get("", {}).get("model") != "linyu-greeter:block/moonpetal_crystal_ore":
+              raise SystemExit("Moonpetal ore blockstate references an unexpected model.")
+
+          with (root / "assets/linyu-greeter/items/moonpetal_crystal_ore.json").open(encoding="utf-8") as stream:
+              ore_item_definition = json.load(stream)
+          if ore_item_definition.get("model", {}).get("model") != "linyu-greeter:item/moonpetal_crystal_ore":
+              raise SystemExit("Moonpetal ore item definition references an unexpected model.")
+
+          with (root / "assets/linyu-greeter/items/moonpetal_shard.json").open(encoding="utf-8") as stream:
+              shard_item_definition = json.load(stream)
+          if shard_item_definition.get("model", {}).get("model") != "linyu-greeter:item/moonpetal_shard":
+              raise SystemExit("Moonpetal Shard item definition references an unexpected model.")
+
+          with (root / "data/linyu-greeter/worldgen/configured_feature/moonpetal_crystal_ore.json").open(encoding="utf-8") as stream:
+              ore_configured = json.load(stream)
+          ore_config = ore_configured.get("config", {})
+          if ore_configured.get("type") != "minecraft:ore" or not 1 <= ore_config.get("size", 0) <= 64:
+              raise SystemExit("Moonpetal Crystal Ore configured feature has an invalid type or size.")
+          ore_targets = ore_config.get("targets", [])
+          required_targets = {"minecraft:stone_ore_replaceables", "minecraft:deepslate_ore_replaceables"}
+          actual_targets = {
+              target.get("target", {}).get("tag")
+              for target in ore_targets
+              if target.get("state", {}).get("Name") == "linyu-greeter:moonpetal_crystal_ore"
+          }
+          if not required_targets <= actual_targets:
+              raise SystemExit(f"Moonpetal ore must replace stone and deepslate ore targets: {actual_targets}")
+
+          with (root / "data/linyu-greeter/worldgen/placed_feature/moonpetal_crystal_ore.json").open(encoding="utf-8") as stream:
+              ore_placed = json.load(stream)
+          if ore_placed.get("feature") != "linyu-greeter:moonpetal_crystal_ore":
+              raise SystemExit("Moonpetal placed feature references the wrong configured feature.")
+
+          for biome_name in wisp_spawn_expectations:
+              biome_path = root / f"data/linyu-greeter/worldgen/biome/{biome_name}.json"
+              with biome_path.open(encoding="utf-8") as stream:
+                  biome = json.load(stream)
+              underground_features = biome.get("features", [])
+              if len(underground_features) != 11 or "linyu-greeter:moonpetal_crystal_ore" not in underground_features[6]:
+                  raise SystemExit(f"{biome_name} is missing Moonpetal Crystal Ore in underground-ores step 6.")
+
+          with (root / "data/linyu-greeter/loot_table/blocks/moonpetal_crystal_ore.json").open(encoding="utf-8") as stream:
+              ore_loot = json.load(stream)
+          ore_loot_names = [
+              entry.get("name")
+              for pool in ore_loot.get("pools", [])
+              for entry in pool.get("entries", [])
+          ]
+          if "linyu-greeter:moonpetal_shard" not in ore_loot_names:
+              raise SystemExit("Moonpetal Crystal Ore must drop Moonpetal Shards.")
+
+          with (root / "data/minecraft/tags/block/mineable/pickaxe.json").open(encoding="utf-8") as stream:
+              pickaxe_tag = json.load(stream)
+          if "linyu-greeter:moonpetal_crystal_ore" not in pickaxe_tag.get("values", []):
+              raise SystemExit("Moonpetal Crystal Ore is missing from the pickaxe mineable tag.")
+
           vanilla_loot_dir = root / "data/minecraft/loot_table/blocks"
           vanilla_overrides = list(vanilla_loot_dir.glob("*.json")) if vanilla_loot_dir.exists() else []
           if vanilla_overrides:
               raise SystemExit("Do not replace vanilla block loot tables: " + ", ".join(map(str, vanilla_overrides)))
 
-          print(f"Validated {len(files)} JSON files, {len(biome_ids)} Blossom Realm biomes, spawn tables, and vanilla loot-table compatibility.")
+          print(f"Validated {len(files)} JSON files, {len(biome_ids)} Blossom Realm biomes, Wisp spawn ecology, Moonpetal ore resources, and vanilla loot-table compatibility.")
           PY
 
       - name: Build mod
