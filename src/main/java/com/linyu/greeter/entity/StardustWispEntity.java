@@ -35,6 +35,7 @@ import net.minecraft.world.World;
 public class StardustWispEntity extends TameableEntity {
     private static final int WANDER_INTERVAL = 50;
     private static final int PARTICLE_INTERVAL = 5;
+    private static final int PETAL_INTERVAL = 7;
     private static final int HEART_INTERVAL = 80;
 
     public StardustWispEntity(EntityType<? extends StardustWispEntity> type, World world) {
@@ -161,6 +162,20 @@ public class StardustWispEntity extends TameableEntity {
                     0.01,
                     0.01,
                     0.0
+            );
+        }
+
+        if (this.age % PETAL_INTERVAL == 0) {
+            server.spawnParticles(
+                    ParticleTypes.CHERRY_LEAVES,
+                    this.getX() + (this.random.nextDouble() - 0.5) * 0.7,
+                    this.getY() + 0.15 + this.random.nextDouble() * 0.55,
+                    this.getZ() + (this.random.nextDouble() - 0.5) * 0.7,
+                    1,
+                    0.025,
+                    0.025,
+                    0.025,
+                    0.005
             );
         }
 
