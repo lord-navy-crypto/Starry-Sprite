@@ -1,29 +1,53 @@
-# LinYu Greeter — 林雨实验
+# Starry Sprite — 星辰精灵
 
-Fabric **1.21.10** 模组，林雨自己写的第一个模组。
+**Development version:** `1.6.0-alpha.1`  
+**Minecraft:** Java Edition 1.21.10 · **Fabric** · **Java 21**
 
-## 内容
-- `linyu-greeter:stardust` 星尘 — 挖石头 / 深板岩 1/8 概率掉落
-- `linyu-greeter:stardust_core` 星核 — 9 星尘合成，右键回 2 心 + 5 秒生命恢复
-- `linyu-greeter:stardust_wisp` 星尘精灵 — 会飞、发光、会看你；刷怪蛋在「林雨实验」创造页
-- 创造模式标签页「林雨实验」
+A small pastel-fantasy mod built around Stardust, a tiny glowing companion, and the Blossom Realm.
 
-## 构建
-```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 21)
-/tmp/g814/gradle-8.14/bin/gradle build --no-daemon
+## Features
+
+- **Stardust** — a bonus drop from player-mined stone and deepslate (1/8 chance). The drop is injected through Fabric's block-break event; vanilla loot tables are not replaced.
+- **Stardust Core** — craft one from 9 Stardust. When used below full health, it restores 4 health points and grants 5 seconds of Regeneration. It has a short cooldown and is not consumed in Creative mode.
+- **Stardust Wisp** — a persistent, flying companion with sparkles and occasional heart particles. Its movement target now samples the intended X/Z position. It no longer places temporary Light blocks in the world, avoiding orphaned light sources after unload or death.
+- **Blossom Realm** — a separate dimension using a fixed custom cherry-grove biome, pastel-pink sky and fog, rose-tinted foliage, lavender water, cherry trees, and peaceful passive wildlife.
+- **Bilingual item names** — Simplified Chinese and English.
+
+## Entering the Blossom Realm
+
+Use these operator commands in a world with the mod installed:
+
+```text
+/blossom
+/blossom return
 ```
-产物：`build/libs/linyu-greeter-0.7.0.jar`
 
-## 环境
-JDK 21 · Gradle 8.14 · Loom 1.13.6 · Yarn 1.21.10+build.3 · Loader 0.20.1
-踩坑全记录见 `workspace/experience/E-36-Minecraft-Fabric1.21.10-模组开发手册.md`
+The first command sends you to the Blossom Realm near its origin. The return command sends you to the Overworld spawn. Both commands require permission level 2 (operator / cheats enabled).
 
-## 版本
-- 0.1.0 1.21.1 初版（不兼容 1.21.10）
-- 0.2.0 迁到 1.21.10（registryKey / loot_table / items 定义）
-- 0.3.0 修配方格式，右键必定生效
-- 0.4.0 加入星尘精灵（PathAwareEntity + 自绘模型）
-- 0.5.0 飞行 + 发光 + 眼睛贴图
-- 0.6.0 重画不透明贴图（修「只有影子」）
-- 0.7.0 刷怪蛋（Settings.spawnEgg）+ 近距飞行游荡
+The realm is generated as a separate dimension; it does not replace the Overworld. Back up important worlds before testing any new development build.
+
+## Build
+
+Requirements: JDK 21 and Gradle 8.14.
+
+```bash
+gradle build --no-daemon
+```
+
+The distributable JAR is written to `build/libs/`.
+
+## Development validation
+
+GitHub Actions validates every JSON resource, checks that the Blossom Realm data exists, rejects accidental vanilla block-loot-table overrides, and builds the mod with Java 21.
+
+## Compatibility
+
+- Minecraft 1.21.10
+- Fabric Loader 0.20.1+
+- Fabric API 0.138.4+1.21.10
+- Java 21+
+
+## Version history
+
+- **1.6.0-alpha.1** — Blossom Realm foundation, safe Stardust drop event, Wisp movement/light cleanup, Core use fixes, localized commands, CI resource checks.
+- **1.5.3** — Stardust Wisp, Stardust Core recipe, spawn egg, and initial item/entity resources.
