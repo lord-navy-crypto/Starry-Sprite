@@ -2,5 +2,10 @@
   "item.linyu-greeter.stardust": "星尘",
   "item.linyu-greeter.stardust_core": "星核",
   "item.linyu-greeter.stardust_wisp_spawn_egg": "星尘精灵刷怪蛋",
-  "entity.linyu-greeter.stardust_wisp": "星尘精灵"
+  "entity.linyu-greeter.stardust_wisp": "星尘精灵",
+  "itemGroup.linyu-greeter.group": "星辰精灵",
+  "commands.linyu-greeter.blossom.unavailable": "绽花境尚未加载。请确认世界数据包已启用并重新进入世界。",
+  "commands.linyu-greeter.blossom.enter": "欢迎来到绽花境！愿星光为你指引。",
+  "commands.linyu-greeter.blossom.return": "你已返回主世界。",
+  "commands.linyu-greeter.blossom.failed": "传送失败，请稍后重试。"
 }
