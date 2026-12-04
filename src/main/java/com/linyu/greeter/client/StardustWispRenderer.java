@@ -18,6 +18,13 @@ public class StardustWispRenderer extends MobEntityRenderer<StardustWispEntity, 
     }
 
     @Override
+    public void updateRenderState(StardustWispEntity entity, StardustWispRenderState state, float tickProgress) {
+        super.updateRenderState(entity, state, tickProgress);
+        state.sitting = entity.isSitting();
+        state.tamed = entity.isTamed();
+    }
+
+    @Override
     public Identifier getTexture(StardustWispRenderState state) {
         return TEXTURE;
     }
