@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "linyu-greeter:item/stardust_wisp_spawn_egg"
+  }
+}
