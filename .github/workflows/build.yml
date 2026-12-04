@@ -181,8 +181,12 @@ jobs:
           constructor_body = wisp_source[constructor_start:constructor_end]
           if "setPersistent()" in constructor_body:
               raise SystemExit("Wild Wisps must not be made persistent in their constructor.")
-          if "this.setTamedBy(player);\\n                    this.setPersistent();" not in wisp_source:
-              raise SystemExit("Tamed Wisps must be marked persistent after successful taming.")
+          tame_index = wisp_source.find("this.setTamedBy(player);")
+          persistent_index = wisp_source.find("this.setPersistent();", tame_index)
+          if tame_index < 0 or persistent_index < 0 or persistent_index - tame_index > 160:
+              raise SystemExit("Tamed Wisps must be marked persistent immediately after successful taming.")
+          if wisp_source.count("setPersistent()") != 1:
+              raise SystemExit("Only the successful taming path may mark a Wisp persistent.")
 
           # Moonpetal ore resource graph: blockstate -> model, placed feature -> configured feature,
           # biome feature step -> placed feature, and block loot -> shard.
