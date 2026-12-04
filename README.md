@@ -16,6 +16,7 @@ A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi
   - Tamed Wisps follow their owner; wild Wisps wander independently.
   - Wild Wisps are currently obtained through the spawn egg; natural biome spawning is deferred until spawn density and restrictions are tuned.
   - The Wisp no longer places temporary Light blocks in the world, avoiding orphaned world edits after unload or death.
+- **Blossom Portal Stone** — craft it from Stardust, Cherry Planks, and an Amethyst Shard. Place it and right-click to travel between the Overworld and Blossom Realm. It searches for a safe landing surface near the destination and uses cherry-petal particles during travel.
 - **Blossom Realm** — a separate dimension with climate-driven biome distribution:
   - **Blossom Grove** — warm, humid cherry-blossom woodland.
   - **Starlit Meadow** — open flowered grassland with bees and small grazing animals.
@@ -34,7 +35,7 @@ Use these operator commands in a world with the mod installed:
 
 The first command sends you to the Blossom Realm near its origin. The return command sends you to the Overworld spawn. Both commands require permission level 2 (operator / cheats enabled).
 
-The realm is generated as a separate dimension; it does not replace the Overworld. This alpha does not yet include a crafted portal. Back up important worlds before testing any development build.
+The realm is generated as a separate dimension; it does not replace the Overworld. The Portal Stone is a bidirectional travel anchor and does not require a portal frame. The operator commands remain available for testing. Back up important worlds before testing any development build.
 
 ## Build
 
@@ -53,6 +54,7 @@ GitHub Actions:
 - Checks that all biome IDs referenced by the Blossom Realm exist.
 - Validates the multi-noise climate parameter structure and biome decoration-step count.
 - Checks mob-spawn entry structure and spawn ranges.
+- Checks Portal Stone blockstate/model links, crafting recipe, and self-drop loot table.
 - Rejects accidental vanilla block-loot-table overrides.
 - Builds the mod with Java 21 and uploads the JAR as a workflow artifact.
 
@@ -67,6 +69,6 @@ These checks verify resource structure and compilation. They do not replace an i
 
 ## Version history
 
-- **1.6.1-alpha.1** — tameable Wisp companion AI, owner follow/sit/feed interactions, hover and tail animation, three climate-driven Blossom Realm biomes, aquatic flora/fauna, stronger resource validation.
+- **1.6.1-alpha.1** — tameable Wisp companion AI, owner follow/sit/feed interactions, hover and tail animation, three climate-driven Blossom Realm biomes, aquatic flora/fauna, craftable bidirectional Portal Stone, safe landing search, stronger resource validation.
 - **1.6.0-alpha.1** — Blossom Realm foundation, safe Stardust drop event, Wisp movement/light cleanup, Core use fixes, localized commands, CI resource checks.
 - **1.5.3** — Stardust Wisp, Stardust Core recipe, spawn egg, and initial item/entity resources.
