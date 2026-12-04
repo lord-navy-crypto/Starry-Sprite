@@ -34,3 +34,14 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
+
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "linyu-greeter-test"
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
