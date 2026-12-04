@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "linyu-greeter-test",
+  "version": "1.0.0",
+  "name": "Starry Sprite Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.linyu.greeter.gametest.StarrySpriteGameTests"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~1.21.10",
+    "fabric-api": "*",
+    "linyu-greeter": "*"
+  }
+}
