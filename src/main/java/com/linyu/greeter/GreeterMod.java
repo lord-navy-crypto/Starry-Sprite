@@ -1,10 +1,14 @@
 package com.linyu.greeter;
 
+import com.linyu.greeter.block.BlossomPortalStoneBlock;
 import com.linyu.greeter.command.BlossomCommands;
 import com.linyu.greeter.entity.ModEntities;
 import com.linyu.greeter.event.StardustDropHandler;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.block.Block;
+import net.minecraft.block.GlassBlock;
+import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -29,10 +33,23 @@ public class GreeterMod implements ModInitializer {
             RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "stardust_wisp_spawn_egg"));
     public static final RegistryKey<Item> STARDUST_CORE_KEY =
             RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "stardust_core"));
+    public static final RegistryKey<Block> BLOSSOM_PORTAL_BLOCK_KEY =
+            RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(MOD_ID, "blossom_portal_stone"));
+    public static final RegistryKey<Item> BLOSSOM_PORTAL_ITEM_KEY =
+            RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "blossom_portal_stone"));
 
     public static final Item STARDUST = new Item(new Item.Settings().registryKey(STARDUST_KEY));
     public static final Item STARDUST_CORE =
             new StardustCoreItem(new Item.Settings().registryKey(STARDUST_CORE_KEY).maxCount(16).rarity(Rarity.RARE));
+    public static final Block BLOSSOM_PORTAL_BLOCK = new BlossomPortalStoneBlock(
+            new Block.Settings()
+                    .registryKey(BLOSSOM_PORTAL_BLOCK_KEY)
+                    .strength(0.5F)
+                    .nonOpaque()
+                    .luminance(state -> 9)
+    );
+    public static final Item BLOSSOM_PORTAL_ITEM =
+            new BlockItem(BLOSSOM_PORTAL_BLOCK, new Item.Settings().registryKey(BLOSSOM_PORTAL_ITEM_KEY));
 
     public static final RegistryKey<ItemGroup> GROUP_KEY =
             RegistryKey.of(RegistryKeys.ITEM_GROUP, Identifier.of(MOD_ID, "group"));
@@ -43,6 +60,8 @@ public class GreeterMod implements ModInitializer {
 
         Registry.register(Registries.ITEM, STARDUST_KEY, STARDUST);
         Registry.register(Registries.ITEM, STARDUST_CORE_KEY, STARDUST_CORE);
+        Registry.register(Registries.BLOCK, BLOSSOM_PORTAL_BLOCK_KEY, BLOSSOM_PORTAL_BLOCK);
+        Registry.register(Registries.ITEM, BLOSSOM_PORTAL_ITEM_KEY, BLOSSOM_PORTAL_ITEM);
 
         Item wispEgg = new SpawnEggItem(new Item.Settings()
                 .registryKey(WISP_EGG_KEY)
@@ -56,6 +75,7 @@ public class GreeterMod implements ModInitializer {
                     entries.add(STARDUST);
                     entries.add(STARDUST_CORE);
                     entries.add(wispEgg);
+                    entries.add(BLOSSOM_PORTAL_ITEM);
                 })
                 .build();
         Registry.register(Registries.ITEM_GROUP, GROUP_KEY, group);
@@ -63,6 +83,6 @@ public class GreeterMod implements ModInitializer {
         StardustDropHandler.register();
         BlossomCommands.register();
 
-        LOGGER.info("[Starry Sprite] Stardust items, Wisp, and Blossom Realm registered.");
+        LOGGER.info("[Starry Sprite] Stardust items, Wisp, Blossom Portal Stone, and Blossom Realm registered.");
     }
 }
