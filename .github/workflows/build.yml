@@ -51,6 +51,35 @@ jobs:
           with dimension_path.open(encoding="utf-8") as stream:
               dimension = json.load(stream)
 
+          # Blossom Realm must resolve to its own versioned noise-settings registry entry.
+          noise_settings_id = dimension.get("generator", {}).get("settings", "")
+          if ":" not in noise_settings_id:
+              raise SystemExit(f"Invalid Blossom Realm noise-settings id: {noise_settings_id!r}")
+          noise_namespace, noise_name = noise_settings_id.split(":", 1)
+          noise_settings_path = root / "data" / noise_namespace / "worldgen/noise_settings" / f"{noise_name}.json"
+          if not noise_settings_path.is_file():
+              raise SystemExit(f"Dimension references missing noise settings: {noise_settings_id}")
+          with noise_settings_path.open(encoding="utf-8") as stream:
+              noise_settings = json.load(stream)
+
+          required_noise_router = {
+              "barrier", "continents", "depth", "erosion", "final_density",
+              "fluid_level_floodedness", "fluid_level_spread", "lava",
+              "preliminary_surface_level", "ridges", "temperature", "vegetation",
+              "vein_gap", "vein_ridged", "vein_toggle"
+          }
+          actual_noise_router = set(noise_settings.get("noise_router", {}))
+          if not required_noise_router <= actual_noise_router:
+              raise SystemExit(f"Blossom Realm noise router is missing fields: {sorted(required_noise_router - actual_noise_router)}")
+          if noise_settings.get("noise", {}).get("min_y") != -64 or noise_settings.get("noise", {}).get("height") != 384:
+              raise SystemExit("Blossom Realm noise profile must preserve the supported -64..319 vertical range.")
+          if noise_settings.get("sea_level") != 68:
+              raise SystemExit("Blossom Realm sea level must remain at the tuned value of 68.")
+          if noise_settings.get("noise_router", {}).get("depth") != "minecraft:overworld_amplified/depth":
+              raise SystemExit("Blossom Realm terrain profile is not using its intended highland depth function.")
+          if noise_settings.get("surface_rule", {}).get("type") != "minecraft:sequence":
+              raise SystemExit("Blossom Realm noise settings must retain a valid surface-rule sequence.")
+
           source = dimension.get("generator", {}).get("biome_source", {})
           source_type = source.get("type")
           biome_ids = []
@@ -265,7 +294,7 @@ jobs:
           if vanilla_overrides:
               raise SystemExit("Do not replace vanilla block loot tables: " + ", ".join(map(str, vanilla_overrides)))
 
-          print(f"Validated {len(files)} JSON files, {len(biome_ids)} Blossom Realm biomes, Wisp spawn ecology, Moonpetal ore resources, and vanilla loot-table compatibility.")
+          print(f"Validated {len(files)} JSON files, custom Blossom Realm noise settings, {len(biome_ids)} biomes, Wisp spawn ecology, Moonpetal ore resources, and vanilla loot-table compatibility.")
           PY
 
       - name: Build mod
