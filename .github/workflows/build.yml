@@ -80,7 +80,7 @@ jobs:
           if noise_settings.get("surface_rule", {}).get("type") != "minecraft:sequence":
               raise SystemExit("Blossom Realm noise settings must retain a valid surface-rule sequence.")
 
-# Each custom biome receives its own top-surface material and steep exposed slopes.
+          # Each custom biome receives its own top-surface material and steep exposed slopes.
           surface_expectations = {
               "linyu-greeter:blossom_grove": "minecraft:moss_block",
               "linyu-greeter:starlit_meadow": "minecraft:grass_block",
