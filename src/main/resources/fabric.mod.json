@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "linyu-greeter",
   "version": "${version}",
-  "name": "星尘物语 Stardust Tale",
-  "description": "星尘、星核与星尘精灵 —— 林雨给枫叶做的第一个世界插件。",
+  "name": "Starry Sprite: Blossom Realm",
+  "description": "A pastel fantasy world of stardust, tiny glowing companions, and cherry blossoms.",
   "authors": [
     "LinYu"
   ],
