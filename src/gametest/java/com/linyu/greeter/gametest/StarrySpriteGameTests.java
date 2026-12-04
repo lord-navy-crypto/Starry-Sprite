@@ -8,12 +8,15 @@ import net.minecraft.block.Blocks;
 import net.minecraft.entity.SpawnLocationTypes;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.SpawnRestriction;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.test.TestContext;
 import net.minecraft.text.Text;
+import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
+import net.minecraft.world.GameMode;
 
 /**
  * Server-side integration tests for the runtime contracts most likely to regress.
@@ -64,6 +67,36 @@ public class StarrySpriteGameTests {
                 Text.literal("A Wisp must not spawn without two clear blocks of headroom.")
         );
 
+        context.complete();
+    }
+
+
+    @GameTest(skyAccess = true)
+    public void wildWispBecomesPersistentOnlyAfterTaming(TestContext context) {
+        context.setBlockState(4, 1, 4, Blocks.STONE);
+        StardustWispEntity wisp = context.spawnMob(ModEntities.WISP, 4, 2, 4);
+
+        context.assertFalse(
+                wisp.isPersistent(),
+                Text.literal("A newly spawned wild Wisp must remain naturally despawnable.")
+        );
+
+        PlayerEntity player = context.createMockPlayer(GameMode.CREATIVE);
+        player.setPosition(4.5, 2.0, 4.5);
+        player.setStackInHand(Hand.MAIN_HAND, new ItemStack(GreeterMod.STARDUST, 1));
+
+        for (int attempt = 0; attempt < 24 && !wisp.isTamed(); attempt++) {
+            wisp.interact(player, Hand.MAIN_HAND);
+        }
+
+        context.assertTrue(
+                wisp.isTamed(),
+                Text.literal("A Stardust-fed Wisp should eventually accept its owner.")
+        );
+        context.assertTrue(
+                wisp.isPersistent(),
+                Text.literal("A successfully tamed Wisp must be persistent.")
+        );
         context.complete();
     }
 
