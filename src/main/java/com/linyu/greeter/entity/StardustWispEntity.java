@@ -42,7 +42,6 @@ public class StardustWispEntity extends TameableEntity {
         super(type, world);
         this.moveControl = new FlightMoveControl(this, 10, true);
         this.setNoGravity(true);
-        this.setPersistent();
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -93,6 +92,7 @@ public class StardustWispEntity extends TameableEntity {
 
                 if (this.random.nextInt(3) == 0) {
                     this.setTamedBy(player);
+                    this.setPersistent();
                     this.setSitting(false);
                     world.sendEntityStatus(this, (byte) 7);
                 } else {
