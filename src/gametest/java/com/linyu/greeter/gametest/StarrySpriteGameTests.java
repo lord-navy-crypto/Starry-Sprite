@@ -10,6 +10,7 @@ import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.SpawnRestriction;
 import net.minecraft.registry.Registries;
 import net.minecraft.test.TestContext;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
@@ -25,7 +26,7 @@ public class StarrySpriteGameTests {
 
         context.assertTrue(
                 SpawnRestriction.getLocation(ModEntities.WISP) == SpawnLocationTypes.ON_GROUND,
-                "Stardust Wisp must use an ON_GROUND natural spawn restriction."
+                Text.literal("Stardust Wisp must use an ON_GROUND natural spawn restriction.")
         );
         context.assertTrue(
                 SpawnRestriction.canSpawn(
@@ -35,7 +36,7 @@ public class StarrySpriteGameTests {
                         spawnPos,
                         Random.create(42L)
                 ),
-                "A Wisp should be allowed above safe, dry, solid ground."
+                Text.literal("A Wisp should be allowed above safe, dry, solid ground.")
         );
 
         context.setBlockState(1, 1, 1, Blocks.MAGMA_BLOCK);
@@ -47,7 +48,7 @@ public class StarrySpriteGameTests {
                         spawnPos,
                         Random.create(42L)
                 ),
-                "A Wisp must not naturally spawn on magma."
+                Text.literal("A Wisp must not naturally spawn on magma.")
         );
 
         context.setBlockState(1, 1, 1, Blocks.STONE);
@@ -60,7 +61,7 @@ public class StarrySpriteGameTests {
                         spawnPos,
                         Random.create(42L)
                 ),
-                "A Wisp must not spawn without two clear blocks of headroom."
+                Text.literal("A Wisp must not spawn without two clear blocks of headroom.")
         );
 
         context.complete();
@@ -73,27 +74,27 @@ public class StarrySpriteGameTests {
 
         context.assertTrue(
                 BlossomTeleportService.isSafeLanding(context.getWorld(), feet),
-                "A clear two-block space above stone should be a safe landing."
+                Text.literal("A clear two-block space above stone should be a safe landing.")
         );
 
         context.setBlockState(2, 1, 2, Blocks.MAGMA_BLOCK);
         context.assertFalse(
                 BlossomTeleportService.isSafeLanding(context.getWorld(), feet),
-                "A landing above magma must be rejected."
+                Text.literal("A landing above magma must be rejected.")
         );
 
         context.setBlockState(2, 1, 2, Blocks.STONE);
         context.setBlockState(2, 2, 2, Blocks.WATER);
         context.assertFalse(
                 BlossomTeleportService.isSafeLanding(context.getWorld(), feet),
-                "A landing position containing fluid must be rejected."
+                Text.literal("A landing position containing fluid must be rejected.")
         );
 
         context.setBlockState(2, 2, 2, Blocks.AIR);
         context.setBlockState(2, 3, 2, Blocks.STONE);
         context.assertFalse(
                 BlossomTeleportService.isSafeLanding(context.getWorld(), feet),
-                "A landing with obstructed headroom must be rejected."
+                Text.literal("A landing with obstructed headroom must be rejected.")
         );
 
         context.complete();
@@ -104,12 +105,12 @@ public class StarrySpriteGameTests {
         context.assertTrue(
                 Registries.BLOCK.get(Identifier.of(GreeterMod.MOD_ID, "moonpetal_crystal_ore"))
                         == GreeterMod.MOONPETAL_CRYSTAL_ORE,
-                "Moonpetal Crystal Ore must be present in the block registry."
+                Text.literal("Moonpetal Crystal Ore must be present in the block registry.")
         );
         context.assertTrue(
                 Registries.ITEM.get(Identifier.of(GreeterMod.MOD_ID, "moonpetal_shard"))
                         == GreeterMod.MOONPETAL_SHARD,
-                "Moonpetal Shard must be present in the item registry."
+                Text.literal("Moonpetal Shard must be present in the item registry.")
         );
         context.complete();
     }
