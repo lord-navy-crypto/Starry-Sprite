@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "linyu-greeter:item/skyward_sigil"
+  }
+}

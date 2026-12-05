@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "arrive": {
+      "conditions": {
+        "to": "linyu-greeter:astral_archipelago"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "linyu-greeter:skyward_sigil",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.linyu-greeter.astral_arrival.title"
+    },
+    "description": {
+      "translate": "advancement.linyu-greeter.astral_arrival.description"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "requirements": [
+    [
+      "arrive"
+    ]
+  ]
+}

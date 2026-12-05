@@ -220,4 +220,23 @@ public class StarrySpriteGameTests {
                 Text.literal("A successful survival use must consume exactly one Core."));
         context.complete();
     }
+
+    @GameTest
+    public void astralItemsAndDriftCharmAreFunctional(TestContext context) {
+        context.assertTrue(Registries.ITEM.get(Identifier.of(GreeterMod.MOD_ID, "skyward_sigil")) == GreeterMod.SKYWARD_SIGIL,
+                Text.literal("Skyward Sigil must be registered."));
+        context.assertTrue(Registries.BLOCK.get(Identifier.of(GreeterMod.MOD_ID, "windglass_ore")) == GreeterMod.WINDGLASS_ORE,
+                Text.literal("Windglass Ore must be registered."));
+        PlayerEntity player = context.createMockPlayer(GameMode.SURVIVAL);
+        player.setStackInHand(Hand.MAIN_HAND, new ItemStack(GreeterMod.DRIFT_CHARM, 2));
+        GreeterMod.DRIFT_CHARM.use(context.getWorld(), player, Hand.MAIN_HAND);
+        context.assertTrue(player.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.SLOW_FALLING),
+                Text.literal("Drift Charm must grant Slow Falling."));
+        context.assertTrue(player.getStackInHand(Hand.MAIN_HAND).getCount() == 1,
+                Text.literal("Survival activation consumes one charm."));
+        GreeterMod.DRIFT_CHARM.use(context.getWorld(), player, Hand.MAIN_HAND);
+        context.assertTrue(player.getStackInHand(Hand.MAIN_HAND).getCount() == 1,
+                Text.literal("An active effect must not waste another charm."));
+        context.complete();
+    }
 }

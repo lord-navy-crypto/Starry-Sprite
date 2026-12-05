@@ -68,6 +68,19 @@ public class GreeterMod implements ModInitializer {
     public static final Item MOONPETAL_SHARD =
             new Item(new Item.Settings().registryKey(MOONPETAL_SHARD_KEY));
 
+    public static final RegistryKey<Block> WINDGLASS_ORE_KEY = RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(MOD_ID, "windglass_ore"));
+    public static final RegistryKey<Item> WINDGLASS_ORE_ITEM_KEY = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "windglass_ore"));
+    public static final RegistryKey<Item> WINDGLASS_SHARD_KEY = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "windglass_shard"));
+    public static final RegistryKey<Item> SKYWARD_SIGIL_KEY = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "skyward_sigil"));
+    public static final RegistryKey<Item> DRIFT_CHARM_KEY = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, "drift_charm"));
+    public static final Block WINDGLASS_ORE = new Block(net.minecraft.block.AbstractBlock.Settings.create()
+            .registryKey(WINDGLASS_ORE_KEY).strength(3.0F, 3.0F).requiresTool().luminance(state -> 4)
+            .sounds(BlockSoundGroup.AMETHYST_BLOCK));
+    public static final Item WINDGLASS_ORE_ITEM = new BlockItem(WINDGLASS_ORE, new Item.Settings().registryKey(WINDGLASS_ORE_ITEM_KEY));
+    public static final Item WINDGLASS_SHARD = new Item(new Item.Settings().registryKey(WINDGLASS_SHARD_KEY));
+    public static final Item SKYWARD_SIGIL = new SkywardSigilItem(new Item.Settings().registryKey(SKYWARD_SIGIL_KEY).maxCount(1).rarity(Rarity.RARE));
+    public static final Item DRIFT_CHARM = new DriftCharmItem(new Item.Settings().registryKey(DRIFT_CHARM_KEY).maxCount(16));
+
     public static final RegistryKey<ItemGroup> GROUP_KEY =
             RegistryKey.of(RegistryKeys.ITEM_GROUP, Identifier.of(MOD_ID, "group"));
 
@@ -82,6 +95,12 @@ public class GreeterMod implements ModInitializer {
         Registry.register(Registries.BLOCK, MOONPETAL_ORE_KEY, MOONPETAL_CRYSTAL_ORE);
         Registry.register(Registries.ITEM, MOONPETAL_ORE_ITEM_KEY, MOONPETAL_CRYSTAL_ORE_ITEM);
         Registry.register(Registries.ITEM, MOONPETAL_SHARD_KEY, MOONPETAL_SHARD);
+
+        Registry.register(Registries.BLOCK, WINDGLASS_ORE_KEY, WINDGLASS_ORE);
+        Registry.register(Registries.ITEM, WINDGLASS_ORE_ITEM_KEY, WINDGLASS_ORE_ITEM);
+        Registry.register(Registries.ITEM, WINDGLASS_SHARD_KEY, WINDGLASS_SHARD);
+        Registry.register(Registries.ITEM, SKYWARD_SIGIL_KEY, SKYWARD_SIGIL);
+        Registry.register(Registries.ITEM, DRIFT_CHARM_KEY, DRIFT_CHARM);
 
         Item wispEgg = new SpawnEggItem(new Item.Settings()
                 .registryKey(WISP_EGG_KEY)
@@ -98,6 +117,10 @@ public class GreeterMod implements ModInitializer {
                     entries.add(BLOSSOM_PORTAL_ITEM);
                     entries.add(MOONPETAL_CRYSTAL_ORE_ITEM);
                     entries.add(MOONPETAL_SHARD);
+                    entries.add(WINDGLASS_ORE_ITEM);
+                    entries.add(WINDGLASS_SHARD);
+                    entries.add(SKYWARD_SIGIL);
+                    entries.add(DRIFT_CHARM);
                 })
                 .build();
         Registry.register(Registries.ITEM_GROUP, GROUP_KEY, group);

@@ -1,6 +1,6 @@
 # Starry Sprite — 星辰精灵
 
-**Development version:** `1.6.5-alpha.1`  
+**Development version:** `1.7.0-alpha.1`  
 **Minecraft:** Java Edition 1.21.10 · **Fabric** · **Java 21**
 
 A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi-biome Blossom Realm.
@@ -54,6 +54,17 @@ The original mod author credit (LinYu) remains in the Fabric metadata; both GitH
 
 Reference: [Minecraft 1.21.10 generated data](https://github.com/misode/mcmeta/tree/1.21.10-data/data/minecraft), [density functions](https://minecraft.wiki/w/Density_function), [placed features](https://minecraft.wiki/w/Placed_feature). The new resources are original combinations and adjustments; the server registry and actual chunk appearance are different validation stages.
 
+## Astral Archipelago / 星穹群岛 — 1.7.0-alpha.1
+
+An original aerial realm within Starry Sprite. It builds on the gently lit Blossom Realm and uses a separate dimension ID to protect existing saves. Inspired by the broad design principles of sky exploration, progression, and biome-specific identity in adventure dimension mods; no external mod assets, structures, creatures or source code are imported.
+
+- Floating islands have a seed-dependent horizontal density field, a bounded 3D detail field, a vertical envelope and a central island term. Terrain is constrained above void space, without a bedrock floor or ocean.
+- Three sky biomes: Zephyr Gardens (grassland), Nimbus Canopy (moss and cherry canopy), Prism Crown (calcite and crystal spires). Windglass is distributed inside the island stone.
+- Obtain Moonpetal Shards in Blossom Realm and craft a reusable **Skyward Sigil** (two Moonpetal Shards, two Amethyst Shards, one Stardust Core). Right-click in Blossom Realm to enter the sky; right-click again in Astral Archipelago to return. Failed landings never consume the item. Operators may use `/blossom sky`.
+- Craft two **Drift Charms** from one Windglass Shard, feather and Stardust. Each grants 12 seconds of Slow Falling, prevents wasting extra charms while the effect is active, and is consumed in survival. It does not confer flight or immunity to the void.
+- Two advancements track entering the sky and finding Windglass.
+- Saved Blossom Realm worlds retain their existing dimension key and generation settings. The sky is a separate dimension; back up worlds before updating.
+
 ## Entering the Blossom Realm
 
 Use these operator commands in a world with the mod installed:
@@ -100,6 +111,8 @@ These checks validate resource structure, load the actual server registries, and
 - Java 21+
 
 ## Version history
+
+- **1.7.0-alpha.1** — Astral Archipelago, three sky biomes, original island generator, windglass resources, reusable Skyward Sigil, Drift Charms, advancements, and dedicated-server sky generation verification.
 
 - **1.6.5-alpha.1** — five-biome realm, custom dimension type, bounded relief noise, four biome-specific feature families and expanded resource-graph validation.
 

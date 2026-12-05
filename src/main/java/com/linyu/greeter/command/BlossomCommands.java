@@ -22,6 +22,9 @@ public final class BlossomCommands {
     public static final RegistryKey<World> BLOSSOM_REALM_KEY =
             RegistryKey.of(RegistryKeys.WORLD, Identifier.of(GreeterMod.MOD_ID, "blossom_realm"));
 
+    public static final RegistryKey<World> ASTRAL_ARCHIPELAGO_KEY =
+            RegistryKey.of(RegistryKeys.WORLD, Identifier.of(GreeterMod.MOD_ID, "astral_archipelago"));
+
     private BlossomCommands() {
     }
 
@@ -34,8 +37,23 @@ public final class BlossomCommands {
         dispatcher.register(CommandManager.literal("blossom")
                 .requires(source -> source.hasPermissionLevel(2))
                 .executes(context -> enterRealm(context.getSource()))
+                .then(CommandManager.literal("sky")
+                        .executes(context -> enterSky(context.getSource())))
                 .then(CommandManager.literal("return")
                         .executes(context -> returnToOverworld(context.getSource()))));
+    }
+
+    private static int enterSky(ServerCommandSource source) throws CommandSyntaxException {
+        ServerPlayerEntity player = source.getPlayerOrThrow();
+        ServerWorld destination = source.getServer().getWorld(ASTRAL_ARCHIPELAGO_KEY);
+        BlockPos landing = destination == null ? null : BlossomTeleportService.findSafeLanding(destination, BlockPos.ORIGIN);
+        if (landing == null || !player.teleport(destination, landing.getX() + 0.5, landing.getY(),
+                landing.getZ() + 0.5, Set.of(), player.getYaw(), player.getPitch(), true)) {
+            source.sendError(Text.translatable("commands.linyu-greeter.blossom.failed"));
+            return 0;
+        }
+        source.sendFeedback(() -> Text.translatable("message.linyu-greeter.skyward.enter"), false);
+        return 1;
     }
 
     private static int enterRealm(ServerCommandSource source) throws CommandSyntaxException {

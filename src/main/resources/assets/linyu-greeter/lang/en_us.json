@@ -15,5 +15,16 @@
   "message.linyu-greeter.portal.return": "You have returned to the Overworld through the Blossom Portal Stone.",
   "block.linyu-greeter.moonpetal_crystal_ore": "Moonpetal Crystal Ore",
   "item.linyu-greeter.moonpetal_shard": "Moonpetal Shard",
-  "message.linyu-greeter.portal.invalid_dimension": "This portal stone only connects the Overworld and Blossom Realm."
+  "message.linyu-greeter.portal.invalid_dimension": "This portal stone only connects the Overworld and Blossom Realm.",
+  "block.linyu-greeter.windglass_ore": "Windglass Ore",
+  "item.linyu-greeter.windglass_shard": "Windglass Shard",
+  "item.linyu-greeter.skyward_sigil": "Skyward Sigil",
+  "item.linyu-greeter.drift_charm": "Drift Charm",
+  "message.linyu-greeter.skyward.invalid": "The sigil opens a passage only from Blossom Realm or Astral Archipelago.",
+  "message.linyu-greeter.skyward.enter": "The stars guide you into the Astral Archipelago.",
+  "message.linyu-greeter.skyward.return": "You have returned to the Blossom Realm.",
+  "advancement.linyu-greeter.astral_arrival.title": "Beyond the Blossom",
+  "advancement.linyu-greeter.astral_arrival.description": "Reach the Astral Archipelago.",
+  "advancement.linyu-greeter.astral_windglass.title": "A Breath of the Sky",
+  "advancement.linyu-greeter.astral_windglass.description": "Recover a Windglass Shard."
 }

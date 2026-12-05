@@ -389,13 +389,38 @@ jobs:
                   assert placed["placement"][-1]["type"] == "minecraft:biome"
                   assert (root / f"data/linyu-greeter/worldgen/configured_feature/{feature}.json").is_file()
 
+          # Astral sky realm: isolated key, air fluid, no bedrock floor, and linked resources.
+          astral_root = root / "data/linyu-greeter"
+          sky_dimension = json.loads((astral_root / "dimension/astral_archipelago.json").read_text(encoding="utf-8"))
+          assert sky_dimension["type"] == "linyu-greeter:astral_archipelago"
+          assert sky_dimension["generator"]["settings"] == "linyu-greeter:astral_archipelago"
+          sky_noise = json.loads((astral_root / "worldgen/noise_settings/astral_archipelago.json").read_text(encoding="utf-8"))
+          assert sky_noise["default_fluid"]["Name"] == "minecraft:air"
+          assert sky_noise["sea_level"] == -64 and not sky_noise["aquifers_enabled"]
+          assert "minecraft:bedrock" not in json.dumps(sky_noise["surface_rule"])
+          assert "linyu-greeter:astral_island_density" in json.dumps(sky_noise["noise_router"]["final_density"])
+          sky_biomes = {"zephyr_gardens", "nimbus_canopy", "prism_crown"}
+          assert {b["biome"].split(":")[1] for b in sky_dimension["generator"]["biome_source"]["biomes"]} == sky_biomes
+          for name in sky_biomes:
+              biome = json.loads((astral_root / f"worldgen/biome/{name}.json").read_text(encoding="utf-8"))
+              assert len(biome["features"]) == 11 and "linyu-greeter:windglass_ore" in biome["features"][6]
+          for name in ("windglass_ore", "windglass_shard", "skyward_sigil", "drift_charm"):
+              assert (root / f"assets/linyu-greeter/items/{name}.json").is_file()
+              texture_dir = "block" if name == "windglass_ore" else "item"
+              texture = root / f"assets/linyu-greeter/textures/{texture_dir}/{name}.png"
+              assert texture.read_bytes()[:8] == bytes([137,80,78,71,13,10,26,10])
+          for name in ("windglass_ore", "sky_lanterns", "prism_beacon"):
+              placed = json.loads((astral_root / f"worldgen/placed_feature/{name}.json").read_text(encoding="utf-8"))
+              assert placed["feature"] == "linyu-greeter:" + name
+              assert (astral_root / f"worldgen/configured_feature/{name}.json").is_file()
+
           print(f"Validated {len(files)} JSON files, custom Blossom Realm noise settings, {len(biome_ids)} biomes, Wisp spawn ecology, Moonpetal ore resources, and vanilla loot-table compatibility.")
           PY
 
       - name: Build mod
         run: gradle build --no-daemon
 
-      - name: Generate a fresh Blossom Realm chunk on a dedicated server
+      - name: Generate fresh Blossom and Astral chunks on a dedicated server
         timeout-minutes: 6
         run: python3 scripts/realm_smoke.py
 

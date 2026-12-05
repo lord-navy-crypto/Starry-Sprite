@@ -1,0 +1,33 @@
+{
+  "parent": "linyu-greeter:astral_arrival",
+  "criteria": {
+    "find": {
+      "conditions": {
+        "items": [
+          {
+            "items": "linyu-greeter:windglass_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "linyu-greeter:windglass_shard",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.linyu-greeter.astral_windglass.title"
+    },
+    "description": {
+      "translate": "advancement.linyu-greeter.astral_windglass.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "find"
+    ]
+  ]
+}
