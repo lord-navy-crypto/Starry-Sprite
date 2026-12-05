@@ -395,6 +395,10 @@ jobs:
       - name: Build mod
         run: gradle build --no-daemon
 
+      - name: Generate a fresh Blossom Realm chunk on a dedicated server
+        timeout-minutes: 6
+        run: python3 scripts/realm_smoke.py
+
       - name: Upload GameTest reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -404,6 +408,8 @@ jobs:
             build/test-results/**
             build/reports/**
             build/gametest/**
+            run/realm-smoke.log
+            run/logs/**
             run/**/logs/**
             build/run/**/logs/**
           if-no-files-found: ignore
