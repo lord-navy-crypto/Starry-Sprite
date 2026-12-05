@@ -220,4 +220,37 @@ public class StarrySpriteGameTests {
                 Text.literal("A successful survival use must consume exactly one Core."));
         context.complete();
     }
+
+    /** Exercise the actual realm generator, not just resource deserialization. */
+    @GameTest
+    public void blossomRealmGeneratesFreshTerrain(TestContext context) {
+        net.minecraft.server.world.ServerWorld realm = context.getWorld().getServer()
+                .getWorld(com.linyu.greeter.command.BlossomCommands.BLOSSOM_REALM_KEY);
+        if (realm == null) {
+            context.throwGameTestException("Blossom Realm must be loaded as a separate server world.");
+            return;
+        }
+        context.assertTrue(realm.getChunkManager().getChunkGenerator()
+                        instanceof net.minecraft.world.gen.chunk.NoiseChunkGenerator,
+                Text.literal("Blossom Realm must use its noise generator."));
+
+        // A single independent chunk outside the test structure is enough for a
+        // smoke test; this is deliberately not a large-scale stress test.
+        realm.getChunk(8, -8);
+        int x = 136;
+        int z = -120;
+        BlockPos column = new BlockPos(x, realm.getBottomY(), z);
+        int top = realm.getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, column);
+        context.assertTrue(top > -64 && top < 320,
+                Text.literal("The generated column must contain terrain in the supported height range."));
+        String biomeId = realm.getBiome(new BlockPos(x, top, z)).getKey()
+                .map(key -> key.getValue().toString()).orElse("");
+        context.assertTrue(java.util.Set.of(
+                "linyu-greeter:blossom_grove", "linyu-greeter:starlit_meadow",
+                "linyu-greeter:moonpetal_lake", "linyu-greeter:crystal_highlands",
+                "linyu-greeter:twilight_wetlands").contains(biomeId),
+                Text.literal("The generated terrain must use a Blossom Realm biome: " + biomeId));
+        GreeterMod.LOGGER.info("Blossom Realm worldgen smoke: x={}, z={}, surface={}, biome={}", x, z, top, biomeId);
+        context.complete();
+    }
 }
