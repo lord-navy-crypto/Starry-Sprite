@@ -92,23 +92,44 @@ public class StarrySpriteGameTests {
                 Text.literal("A newly spawned wild Wisp must remain naturally despawnable.")
         );
 
-        PlayerEntity player = context.createMockPlayer(GameMode.CREATIVE);
-        player.setPosition(4.5, 2.0, 4.5);
-        player.setStackInHand(Hand.MAIN_HAND, new ItemStack(GreeterMod.STARDUST, 1));
+        PlayerEntity player = context.createMockPlayer(GameMode.SURVIVAL);
+        player.setStackInHand(Hand.MAIN_HAND, new ItemStack(GreeterMod.STARDUST, 2));
 
-        for (int attempt = 0; attempt < 24 && !wisp.isTamed(); attempt++) {
-            wisp.interact(player, Hand.MAIN_HAND);
-        }
+        // Choose seeds using the entity's exact random implementation, then
+        // reset before each real interaction. This tests both outcomes without
+        // depending on luck or mock-player creative abilities.
+        seedTamingOutcome(wisp, false);
+        wisp.interactMob(player, Hand.MAIN_HAND);
+        context.assertFalse(wisp.isTamed(), Text.literal("A rejected Stardust must not tame a Wisp."));
+        context.assertFalse(wisp.isPersistent(), Text.literal("A rejected Stardust must not make a wild Wisp persistent."));
+        context.assertTrue(player.getStackInHand(Hand.MAIN_HAND).getCount() == 1,
+                Text.literal("The failed survival attempt should consume one Stardust."));
+
+        seedTamingOutcome(wisp, true);
+        wisp.interactMob(player, Hand.MAIN_HAND);
 
         context.assertTrue(
                 wisp.isTamed(),
-                Text.literal("A Stardust-fed Wisp should eventually accept its owner.")
+                Text.literal("A successful Stardust interaction must tame the Wisp.")
         );
+        context.assertTrue(player.getStackInHand(Hand.MAIN_HAND).isEmpty(),
+                Text.literal("The successful survival attempt should consume one Stardust."));
         context.assertTrue(
                 wisp.isPersistent(),
                 Text.literal("A successfully tamed Wisp must be persistent.")
         );
         context.complete();
+    }
+
+    private static void seedTamingOutcome(StardustWispEntity wisp, boolean success) {
+        for (long seed = 0; seed < 100; seed++) {
+            wisp.getRandom().setSeed(seed);
+            if ((wisp.getRandom().nextInt(3) == 0) == success) {
+                wisp.getRandom().setSeed(seed);
+                return;
+            }
+        }
+        throw new IllegalStateException("No seed for requested taming outcome");
     }
 
     @GameTest(skyAccess = true)
