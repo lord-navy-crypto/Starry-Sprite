@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": { "#": "linyu-greeter:stardust" },
+  "pattern": ["###", "###", "###"],
+  "result": { "id": "linyu-greeter:stardust_core", "count": 1 }
+}

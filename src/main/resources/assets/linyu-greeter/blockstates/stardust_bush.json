@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "linyu-greeter:block/stardust_bush"
+    },
+    "lit=true": {
+      "model": "linyu-greeter:block/stardust_bush_lit"
+    }
+  }
+}

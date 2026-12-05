@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "linyu-greeter:block/stardust_bush"
+  }
+}
