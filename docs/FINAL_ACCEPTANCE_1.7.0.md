@@ -31,7 +31,7 @@ Run #140: https://github.com/lord-navy-crypto/Starry-Sprite/actions/runs/4748590
 - PR: https://github.com/lord-navy-crypto/Starry-Sprite/pull/8
 - Push run #145 and PR run #146: both passed.
 - The expanded landing hazard matrix passed for magma, campfire, soul campfire, cactus, fire and soul fire.
-- PR run #146 build artifact: `linyu-greeter-build`, artifact ID `15919671828`, SHA-256 `b80402a970c55d63aa540d2d57c840b7a08243d459840096079189933896cf03`.
+- Latest PR run #148 build artifact: `linyu-greeter-build`, artifact ID `15920286420`, SHA-256 `dda9c369b6eda1b70d3351e1e6c7279913cad38c28344b1736ea8b9d9290291e`. GameTest report artifact ID `15920206398`.
 - The PR run also completed resource validation, Java 21 / Gradle build, 8/8 required GameTests and the dedicated-server fresh-chunk smoke successfully.
 
 ## What CI does not prove
