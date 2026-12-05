@@ -142,11 +142,16 @@ public class StarrySpriteGameTests {
                 Text.literal("A clear two-block space above stone should be a safe landing.")
         );
 
-        context.setBlockState(2, 1, 2, Blocks.MAGMA_BLOCK);
-        context.assertFalse(
-                BlossomTeleportService.isSafeLanding(context.getWorld(), feet),
-                Text.literal("A landing above magma must be rejected.")
-        );
+        for (var hazard : new net.minecraft.block.Block[]{
+                Blocks.MAGMA_BLOCK, Blocks.CAMPFIRE, Blocks.SOUL_CAMPFIRE,
+                Blocks.CACTUS, Blocks.FIRE, Blocks.SOUL_FIRE
+        }) {
+            context.setBlockState(2, 1, 2, hazard);
+            context.assertFalse(
+                    BlossomTeleportService.isSafeLanding(context.getWorld(), feet),
+                    Text.literal("A landing above hazardous floor " + hazard + " must be rejected.")
+            );
+        }
 
         context.setBlockState(2, 1, 2, Blocks.STONE);
         context.setBlockState(2, 2, 2, Blocks.WATER);

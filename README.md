@@ -18,6 +18,10 @@ The original mod author credit (LinYu) remains in the Fabric metadata; both GitH
 
 **共同开发说明：** 保留同学 127893ws 的 1.5.3 原始代码历史、星尘精灵与道具及美术资源；在 lord-navy-crypto 的最新整合分支上扩展异世界、宠物 AI、生态地形和运行安全。原有物品与实体注册 ID 不变，保留星核治疗和生命恢复能力，并增加向后兼容的回归测试。本次整合不覆盖其他开发分支。
 
+## 1.7.0-alpha.1 acceptance
+
+Automated acceptance evidence, verified scope, known limitations and the user-side test checklist are recorded in [FINAL_ACCEPTANCE_1.7.0.md](docs/FINAL_ACCEPTANCE_1.7.0.md). This remains an experimental alpha; client visuals, multi-seed biome distribution and multiplayer gameplay still require user testing.
+
 ## Features
 
 - **Stardust** — a bonus drop from player-mined stone and deepslate (1/8 chance). The drop is injected through Fabric's block-break event; vanilla loot tables are not replaced.
