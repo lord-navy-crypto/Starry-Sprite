@@ -5,6 +5,19 @@
 
 A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi-biome Blossom Realm.
 
+## Joint development / 共同开发
+
+This integration branch combines the original Stardust Tale 1.5.3 foundation with the Blossom Realm extensions. It is an additive development line, not a replacement of the original project.
+
+- **[127893ws](https://github.com/127893ws)** — original Stardust and Core items, Wisp entity/AI, rendering, models, textures, particle effects, recipes, loot, localization and the 1.5.3 build. Original history is retained, including [Wisp particle refinement](https://github.com/lord-navy-crypto/Starry-Sprite/commit/3c6790c142e7550d94e87fb7916e48a722b014ac) and [1.5.3 build synchronization](https://github.com/lord-navy-crypto/Starry-Sprite/commit/85f788e4d500e54d09fe3ec7fdb63ce7d1c0cf9d).
+- **[lord-navy-crypto](https://github.com/lord-navy-crypto)** — Blossom Realm, companion extensions, world generation, ecology, Moonpetal resources, portal safety, compatibility improvements and automated validation across PRs #1–#7.
+
+The original mod author credit (LinYu) remains in the Fabric metadata; both GitHub handles are recorded as contributors. Existing item and entity registry IDs and original textures are retained. The original Stardust Core healing and Regeneration behavior and Wisp particle identity coexist with the new survival safeguards, tameable companion AI and realm mechanics. Vanilla loot-table replacement and temporary world light placement are deliberately replaced by safer implementations.
+
+**Integration scope:** `feature/starry-runtime-surface-1.6.4-alpha.1` ([PR #7](https://github.com/lord-navy-crypto/Starry-Sprite/pull/7)). The original 1.5.3 commit is an ancestor of this branch, so no duplicate cherry-pick or history rewrite is needed. Other branches are not modified by this integration. No separately maintained, inaccessible fork or private branch is claimed to have been imported.
+
+**共同开发说明：** 保留同学 127893ws 的 1.5.3 原始代码历史、星尘精灵与道具及美术资源；在 lord-navy-crypto 的最新整合分支上扩展异世界、宠物 AI、生态地形和运行安全。原有物品与实体注册 ID 不变，保留星核治疗和生命恢复能力，并增加向后兼容的回归测试。本次整合不覆盖其他开发分支。
+
 ## Features
 
 - **Stardust** — a bonus drop from player-mined stone and deepslate (1/8 chance). The drop is injected through Fabric's block-break event; vanilla loot tables are not replaced.
@@ -21,7 +34,7 @@ A pastel-fantasy mod built around Stardust, a tiny flying companion, and a multi
 - **Blossom Portal Stone** — craft it from Stardust, Cherry Planks, and an Amethyst Shard. Place it and right-click to travel between the Overworld and Blossom Realm. It searches for a safe landing surface near the destination and uses cherry-petal particles during travel.
 - **Moonpetal Crystal Ore** — a rare underground ore placed between Y=-48 and Y=24 in all three Blossom Realm biomes. It replaces stone and deepslate ore-replaceable blocks and drops Moonpetal Shards.
 - **Portal safety** — portal stones and administrative travel share one landing validator. The search rejects fluids, blocked headroom, magma, campfires, cactus, and fire; if no safe landing exists, travel is cancelled instead of using an unchecked fallback. Portal stones now only connect the Overworld and Blossom Realm.
-- **Runtime GameTests** — the Gradle build launches a headless Minecraft 1.21.10 server, loads the real registries/data pack, and runs five server-side tests covering Wisp spawn restrictions, wild-to-tamed persistence, safe landing validation, and Moonpetal resource registration.
+- **Runtime GameTests** — the Gradle build launches a headless Minecraft 1.21.10 server, loads the real registries/data pack, and runs server-side tests covering Wisp spawn restrictions, wild-to-tamed persistence, safe landing validation, Moonpetal resource registration, original Stardust IDs and the Core healing contract.
 - **Blossom Realm terrain** — uses its own `linyu-greeter:blossom_realm` noise-settings profile rather than directly referencing the Overworld. The profile is derived from the 1.21.10 vanilla amplified terrain router, with a moderated density amplitude, lower mountain fade ceiling, and a slightly raised sea level. It preserves the vanilla cave/aquifer router while applying biome-specific surface caps: moss in Blossom Grove, grass in Starlit Meadow, and sand in Moonpetal Lake; steep slopes expose stone.
 - **Blossom Realm** — a separate dimension with climate-driven biome distribution:
   - **Blossom Grove** — warm, humid cherry-blossom woodland.
@@ -63,10 +76,10 @@ GitHub Actions:
 - Checks Portal Stone blockstate/model links, crafting recipe, and self-drop loot table.
 - Rejects accidental vanilla block-loot-table overrides.
 - Validates the three biome-specific surface caps and steep-slope rules.
-- Launches a headless 1.21.10 Fabric server and runs five GameTests for Wisp spawning/taming, portal landing safety, and Moonpetal registry entries.
+- Launches a headless 1.21.10 Fabric server and runs GameTests for Wisp spawning/taming, portal landing safety, Moonpetal registry entries, original item/entity IDs and Stardust Core behavior.
 - Builds the mod with Java 21 and uploads the JAR as a workflow artifact.
 
-These checks validate resource structure, load the actual server registries, and exercise five runtime contracts. They do not replace visual client-side terrain sampling, multiplayer smoke tests, or long-duration survival testing.
+These checks validate resource structure, load the actual server registries, and exercise runtime and original-content regression contracts. They do not replace visual client-side terrain sampling, multiplayer smoke tests, or long-duration survival testing.
 
 ## Compatibility
 
