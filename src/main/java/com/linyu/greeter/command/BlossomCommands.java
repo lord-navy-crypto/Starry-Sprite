@@ -37,10 +37,25 @@ public final class BlossomCommands {
         dispatcher.register(CommandManager.literal("blossom")
                 .requires(source -> source.hasPermissionLevel(2))
                 .executes(context -> enterRealm(context.getSource()))
+                .then(CommandManager.literal("check")
+                        .executes(context -> checkLanding(context.getSource())))
                 .then(CommandManager.literal("sky")
                         .executes(context -> enterSky(context.getSource())))
                 .then(CommandManager.literal("return")
                         .executes(context -> returnToOverworld(context.getSource()))));
+    }
+
+    private static int checkLanding(ServerCommandSource source) {
+        for (RegistryKey<World> key : java.util.List.of(BLOSSOM_REALM_KEY, ASTRAL_ARCHIPELAGO_KEY)) {
+            ServerWorld world = source.getServer().getWorld(key);
+            BlockPos pos = world == null ? null : BlossomTeleportService.findSafeLanding(world, BlockPos.ORIGIN);
+            if (pos == null || !BlossomTeleportService.isSafeLanding(world, pos)) {
+                source.sendError(Text.literal("LANDING_FAILED " + key.getValue()));
+                return 0;
+            }
+            source.sendFeedback(() -> Text.literal("LANDING_OK " + key.getValue() + " " + pos), false);
+        }
+        return 1;
     }
 
     private static int enterSky(ServerCommandSource source) throws CommandSyntaxException {

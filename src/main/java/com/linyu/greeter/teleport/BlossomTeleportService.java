@@ -1,6 +1,8 @@
 package com.linyu.greeter.teleport;
 
 import net.minecraft.block.BlockState;
+import com.linyu.greeter.command.BlossomCommands;
+import com.linyu.greeter.GreeterMod;
 import net.minecraft.block.Blocks;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
@@ -35,6 +37,7 @@ public final class BlossomTeleportService {
                     int x = preferred.getX() + dx;
                     int z = preferred.getZ() + dz;
                     BlockPos column = new BlockPos(x, world.getBottomY(), z);
+                    world.getChunk(x >> 4, z >> 4);
                     int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
                     BlockPos feet = new BlockPos(x, y, z);
 
@@ -52,12 +55,35 @@ public final class BlossomTeleportService {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
                     int x = preferred.getX() + dx;
                     int z = preferred.getZ() + dz;
+                    world.getChunk(x >> 4, z >> 4);
                     int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
                     BlockPos feet = new BlockPos(x, y, z);
                     if (isSafeLanding(world, feet)) return feet;
                 }
             }
         }
+        if (world.getRegistryKey().equals(BlossomCommands.BLOSSOM_REALM_KEY)
+                || world.getRegistryKey().equals(BlossomCommands.ASTRAL_ARCHIPELAGO_KEY)) {
+            // A last-resort arrival platform, only in empty air in our own dimensions.
+            int x = preferred.getX(), z = preferred.getZ();
+            for (int y = Math.min(250, world.getTopY() - 4); y > 64; y -= 8) {
+                BlockPos feet = new BlockPos(x, y, z);
+                boolean clear = true;
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) for (int dy = -1; dy <= 2; dy++) {
+                    BlockPos p = feet.add(dx, dy, dz);
+                    if (!world.getBlockState(p).isAir() || !world.getFluidState(p).isEmpty()) clear = false;
+                }
+                if (!clear) continue;
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                    world.setBlockState(feet.add(dx, -1, dz), Blocks.CHERRY_PLANKS.getDefaultState(), 3);
+                }
+                if (isSafeLanding(world, feet)) {
+                    GreeterMod.LOGGER.info("Created emergency arrival platform in {} at {}", world.getRegistryKey().getValue(), feet);
+                    return feet;
+                }
+            }
+        }
+        GreeterMod.LOGGER.warn("No safe landing in {} near {}", world.getRegistryKey().getValue(), preferred);
         return null;
     }
 

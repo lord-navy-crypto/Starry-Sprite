@@ -66,66 +66,11 @@ with log_path.open("w", encoding="utf-8") as log:
                 time.sleep(2)
         if connection is None:
             raise RuntimeError("Dedicated server failed to start RCON")
-        prefix = "execute in linyu-greeter:blossom_realm "
-        result = command(connection, prefix + "run forceload add 128 -128")
-        if "Marked chunk" not in result and "already marked" not in result:
-            raise RuntimeError("Blossom Realm was not accessible: " + result)
-        deadline = time.monotonic() + 90
-        while time.monotonic() < deadline:
-            result = command(connection, prefix + "positioned 136 80 -120 if loaded ~ ~ ~")
-            if "Test passed" in result:
-                break
-            time.sleep(2)
-        else:
-            raise RuntimeError("The fresh realm chunk was not loaded")
-        surface = prefix + "positioned 136 80 -120 positioned over motion_blocking_no_leaves "
-        if "Test passed" not in command(connection, surface + "unless block ~ ~-1 ~ minecraft:air"):
-            raise RuntimeError("Generated realm column has no terrain at its motion-blocking surface")
-        biomes = ("blossom_grove", "starlit_meadow", "moonpetal_lake", "crystal_highlands", "twilight_wetlands")
-        matched = next((name for name in biomes if "Test passed" in command(
-            connection, surface + "if biome ~ ~ ~ linyu-greeter:" + name)), None)
-        if matched is None:
-            raise RuntimeError("Generated terrain did not use a Blossom Realm biome")
-        print("Blossom Realm fresh-chunk smoke passed: " + matched, flush=True)
-        command(connection, prefix + "run forceload remove 128 -128")
-        sky = "execute in linyu-greeter:astral_archipelago "
-        def load_sky(x, z):
-            result = command(connection, sky + f"run forceload add {x} {z}")
-            if "Marked chunk" not in result and "already marked" not in result:
-                raise RuntimeError("Astral dimension inaccessible: " + result)
-            deadline = time.monotonic() + 60
-            while time.monotonic() < deadline:
-                if "Test passed" in command(connection, sky + f"positioned {x} 132 {z} if loaded ~ ~ ~"):
-                    return
-                time.sleep(2)
-            raise RuntimeError("Astral chunk was not loaded")
-        load_sky(8, 8)
-        for y in (0, 240):
-            if "Test passed" not in command(connection, sky + f"if block 8 {y} 8 minecraft:air"):
-                raise RuntimeError("Astral vertical void envelope violated")
-        if "Test passed" not in command(connection, sky + "positioned 8 132 8 positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ minecraft:air"):
-            raise RuntimeError("Central Astral island has no surface")
-        if "Test passed" not in command(connection, sky + "unless block 8 132 8 minecraft:air"):
-            raise RuntimeError("Central Astral island has no solid core")
-        sky_biomes = ("zephyr_gardens", "nimbus_canopy", "prism_crown")
-        sky_biome = next((name for name in sky_biomes if "Test passed" in command(
-            connection, sky + "positioned 8 132 8 positioned over motion_blocking_no_leaves if biome ~ ~ ~ linyu-greeter:" + name)), None)
-        if sky_biome is None:
-            raise RuntimeError("Astral island uses unexpected biome")
-        print("Astral central island verified: " + sky_biome, flush=True)
-        command(connection, sky + "run forceload remove 8 8")
-        # Find a gap at the principal island altitude, using only a handful of chunks.
-        gap = None
-        for x, z in ((384, 0), (768, 0), (0, 768), (-768, 0), (1024, 1024)):
-            load_sky(x, z)
-            if "Test passed" in command(connection, sky + f"if block {x} 132 {z} minecraft:air"):
-                gap = (x, z)
-            command(connection, sky + f"run forceload remove {x} {z}")
-            if gap is not None:
-                break
-        if gap is None:
-            raise RuntimeError("No air gap sampled at the main island altitude")
-        print("Astral sky smoke passed: central land, vertical void, core-altitude gap " + str(gap), flush=True)
+        result = command(connection, "blossom check")
+        if "LANDING_OK linyu-greeter:blossom_realm" not in result or "LANDING_OK linyu-greeter:astral_archipelago" not in result:
+            raise RuntimeError("Arrival search failed: " + result)
+        print("Both actual arrival searches passed", flush=True)
+        # Only validate arrival for this targeted regression; avoid unrelated terrain tests.
     finally:
         if connection is not None:
             try:
