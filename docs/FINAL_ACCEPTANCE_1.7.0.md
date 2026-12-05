@@ -26,6 +26,14 @@ Run #140: https://github.com/lord-navy-crypto/Starry-Sprite/actions/runs/4748590
 - Kept all existing dimension IDs, original Stardust/Wisp IDs and contributor history unchanged.
 - No existing world data or main branch was rewritten.
 
+## Follow-up acceptance hardening — 2026-12-05
+- Follow-up branch: `feature/starry-final-acceptance-2026-12-05`.
+- PR: https://github.com/lord-navy-crypto/Starry-Sprite/pull/8
+- Push run #145 and PR run #146: both passed.
+- The expanded landing hazard matrix passed for magma, campfire, soul campfire, cactus, fire and soul fire.
+- PR run #146 build artifact: `linyu-greeter-build`, artifact ID `15919671828`, SHA-256 `b80402a970c55d63aa540d2d57c840b7a08243d459840096079189933896cf03`.
+- The PR run also completed resource validation, Java 21 / Gradle build, 8/8 required GameTests and the dedicated-server fresh-chunk smoke successfully.
+
 ## What CI does not prove
 This is an experimental alpha candidate, not a Stable release. The automated server smoke samples one seed and selected coordinates. It does **not** prove:
 - all five Blossom Realm biomes occur at healthy rates across many seeds;
