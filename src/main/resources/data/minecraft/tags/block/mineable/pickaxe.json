@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "linyu-greeter:moonpetal_crystal_ore"
+    "linyu-greeter:moonpetal_crystal_ore",
+    "linyu-greeter:windglass_ore"
   ]
 }

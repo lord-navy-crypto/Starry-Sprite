@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "linyu-greeter:windglass_shard",
+    "minecraft:feather",
+    "linyu-greeter:stardust"
+  ],
+  "result": {
+    "id": "linyu-greeter:drift_charm",
+    "count": 2
+  }
+}

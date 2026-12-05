@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:add",
+  "argument1": "minecraft:overworld_amplified/sloped_cheese",
+  "argument2": "linyu-greeter:relief_offset"
+}

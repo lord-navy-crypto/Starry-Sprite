@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "linyu-greeter:moonpetal_shard",
+    "S": "linyu-greeter:stardust_core",
+    "A": "minecraft:amethyst_shard"
+  },
+  "pattern": [
+    " M ",
+    "ASA",
+    " M "
+  ],
+  "result": {
+    "id": "linyu-greeter:skyward_sigil",
+    "count": 1
+  }
+}

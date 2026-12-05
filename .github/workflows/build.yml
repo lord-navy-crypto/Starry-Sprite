@@ -85,6 +85,8 @@ jobs:
               "linyu-greeter:blossom_grove": "minecraft:moss_block",
               "linyu-greeter:starlit_meadow": "minecraft:grass_block",
               "linyu-greeter:moonpetal_lake": "minecraft:sand",
+              "linyu-greeter:crystal_highlands": "minecraft:calcite",
+              "linyu-greeter:twilight_wetlands": "minecraft:mud",
           }
           root_surface_sequence = noise_settings["surface_rule"].get("sequence", [])
           if len(root_surface_sequence) < 2:
@@ -116,8 +118,8 @@ jobs:
 
           if source_type == "minecraft:multi_noise":
               entries = source.get("biomes", [])
-              if len(entries) < 3:
-                  raise SystemExit("Blossom Realm must define at least three climate biomes.")
+              if len(entries) != 5:
+                  raise SystemExit("Blossom Realm must define exactly five climate biomes.")
 
               climate_fields = ("temperature", "humidity", "continentalness", "erosion", "weirdness")
               for entry in entries:
@@ -212,6 +214,8 @@ jobs:
               "blossom_grove": True,
               "starlit_meadow": True,
               "moonpetal_lake": False,
+              "crystal_highlands": False,
+              "twilight_wetlands": False,
           }
           for biome_name, should_spawn in wisp_spawn_expectations.items():
               biome_path = root / f"data/linyu-greeter/worldgen/biome/{biome_name}.json"
@@ -246,6 +250,41 @@ jobs:
               raise SystemExit("Tamed Wisps must be marked persistent immediately after successful taming.")
           if wisp_source.count("setPersistent()") != 1:
               raise SystemExit("Only the successful taming path may mark a Wisp persistent.")
+
+          # Runtime contracts: natural Wisp spawning and shared safe dimension travel.
+          entity_source = Path("src/main/java/com/linyu/greeter/entity/ModEntities.java").read_text(encoding="utf-8")
+          if "FabricEntityType.Builder.createMob" not in entity_source:
+              raise SystemExit("Stardust Wisp must use Fabric's mob builder for spawn restriction registration.")
+          if "SpawnLocationTypes.ON_GROUND" not in entity_source:
+              raise SystemExit("Stardust Wisp must register an ON_GROUND spawn restriction.")
+          if "Heightmap.Type.MOTION_BLOCKING_NO_LEAVES" not in entity_source:
+              raise SystemExit("Stardust Wisp spawn restriction must use the no-leaves motion-blocking heightmap.")
+          for required_spawn_guard in ("Blocks.MAGMA_BLOCK", "Blocks.CAMPFIRE", "Blocks.SOUL_CAMPFIRE", "Blocks.CACTUS"):
+              if required_spawn_guard not in entity_source:
+                  raise SystemExit(f"Stardust Wisp safe spawn predicate is missing {required_spawn_guard}.")
+
+          teleport_source = Path("src/main/java/com/linyu/greeter/teleport/BlossomTeleportService.java").read_text(encoding="utf-8")
+          portal_source = Path("src/main/java/com/linyu/greeter/block/BlossomPortalStoneBlock.java").read_text(encoding="utf-8")
+          command_source = Path("src/main/java/com/linyu/greeter/command/BlossomCommands.java").read_text(encoding="utf-8")
+          if "return null;" not in teleport_source:
+              raise SystemExit("Safe landing search must fail closed when no valid location exists.")
+          if "BlossomTeleportService.findSafeLanding" not in portal_source or "BlossomTeleportService.findSafeLanding" not in command_source:
+              raise SystemExit("Portal and Blossom commands must share the same safe landing validator.")
+          if "message.linyu-greeter.portal.invalid_dimension" not in portal_source:
+              raise SystemExit("Portal stones must reject unsupported source dimensions.")
+
+          # Server GameTests are part of the build, not a manual-only test target.
+          gametest_metadata_path = Path("src/gametest/resources/fabric.mod.json")
+          gametest_source_path = Path("src/gametest/java/com/linyu/greeter/gametest/StarrySpriteGameTests.java")
+          build_source = Path("build.gradle").read_text(encoding="utf-8")
+          if not gametest_metadata_path.is_file() or not gametest_source_path.is_file():
+              raise SystemExit("Missing Starry Sprite GameTest source set or metadata.")
+          with gametest_metadata_path.open(encoding="utf-8") as stream:
+              gametest_metadata = json.load(stream)
+          if "com.linyu.greeter.gametest.StarrySpriteGameTests" not in gametest_metadata.get("entrypoints", {}).get("fabric-gametest", []):
+              raise SystemExit("Starry Sprite server GameTest entrypoint is not registered.")
+          if "enableGameTests = true" not in build_source or 'modId = "linyu-greeter-test"' not in build_source:
+              raise SystemExit("Gradle must enable the Starry Sprite server GameTest source set.")
 
           # Moonpetal ore resource graph: blockstate -> model, placed feature -> configured feature,
           # biome feature step -> placed feature, and block loot -> shard.
@@ -328,11 +367,77 @@ jobs:
           if vanilla_overrides:
               raise SystemExit("Do not replace vanilla block loot tables: " + ", ".join(map(str, vanilla_overrides)))
 
+          # Verify the realm-specific dimension type and the new custom feature graph.
+          dimension_type_path = root / "data/linyu-greeter/dimension_type/blossom_realm.json"
+          assert dimension["type"] == "linyu-greeter:blossom_realm"
+          realm_type = json.loads(dimension_type_path.read_text(encoding="utf-8"))
+          assert realm_type["min_y"] == -64 and realm_type["height"] == 384 and realm_type["has_skylight"]
+          assert "linyu-greeter:blossom_relief" in json.dumps(noise_settings["noise_router"]["final_density"])
+          assert "linyu-greeter:relief_offset" in json.dumps(noise_settings["noise_router"]["preliminary_surface_level"])
+          for name in ("blossom_relief", "relief_offset"):
+              assert (root / f"data/linyu-greeter/worldgen/density_function/{name}.json").is_file()
+          assert (root / "data/linyu-greeter/worldgen/noise/relief_detail.json").is_file()
+          realm_features = {"blossom_grove": ["starfall_bloom"], "starlit_meadow": ["starfall_bloom"],
+                            "twilight_wetlands": ["lantern_reeds"], "crystal_highlands": ["crystal_bloom", "crystal_vein"]}
+          for name, features in realm_features.items():
+              biome = json.loads((root / f"data/linyu-greeter/worldgen/biome/{name}.json").read_text(encoding="utf-8"))
+              for feature in features:
+                  feature_id = "linyu-greeter:" + feature
+                  assert feature_id in biome["features"][6 if feature == "crystal_vein" else 9]
+                  placed = json.loads((root / f"data/linyu-greeter/worldgen/placed_feature/{feature}.json").read_text(encoding="utf-8"))
+                  assert placed["feature"] == feature_id
+                  assert placed["placement"][-1]["type"] == "minecraft:biome"
+                  assert (root / f"data/linyu-greeter/worldgen/configured_feature/{feature}.json").is_file()
+
+          # Astral sky realm: isolated key, air fluid, no bedrock floor, and linked resources.
+          astral_root = root / "data/linyu-greeter"
+          sky_dimension = json.loads((astral_root / "dimension/astral_archipelago.json").read_text(encoding="utf-8"))
+          assert sky_dimension["type"] == "linyu-greeter:astral_archipelago"
+          assert sky_dimension["generator"]["settings"] == "linyu-greeter:astral_archipelago"
+          sky_noise = json.loads((astral_root / "worldgen/noise_settings/astral_archipelago.json").read_text(encoding="utf-8"))
+          assert sky_noise["default_fluid"]["Name"] == "minecraft:air"
+          assert sky_noise["sea_level"] == -64 and not sky_noise["aquifers_enabled"]
+          assert "minecraft:bedrock" not in json.dumps(sky_noise["surface_rule"])
+          assert "linyu-greeter:astral_island_density" in json.dumps(sky_noise["noise_router"]["final_density"])
+          sky_biomes = {"zephyr_gardens", "nimbus_canopy", "prism_crown"}
+          assert {b["biome"].split(":")[1] for b in sky_dimension["generator"]["biome_source"]["biomes"]} == sky_biomes
+          for name in sky_biomes:
+              biome = json.loads((astral_root / f"worldgen/biome/{name}.json").read_text(encoding="utf-8"))
+              assert len(biome["features"]) == 11 and "linyu-greeter:windglass_ore" in biome["features"][6]
+          for name in ("windglass_ore", "windglass_shard", "skyward_sigil", "drift_charm"):
+              assert (root / f"assets/linyu-greeter/items/{name}.json").is_file()
+              texture_dir = "block" if name == "windglass_ore" else "item"
+              texture = root / f"assets/linyu-greeter/textures/{texture_dir}/{name}.png"
+              assert texture.read_bytes()[:8] == bytes([137,80,78,71,13,10,26,10])
+          for name in ("windglass_ore", "sky_lanterns", "prism_beacon"):
+              placed = json.loads((astral_root / f"worldgen/placed_feature/{name}.json").read_text(encoding="utf-8"))
+              assert placed["feature"] == "linyu-greeter:" + name
+              assert (astral_root / f"worldgen/configured_feature/{name}.json").is_file()
+
           print(f"Validated {len(files)} JSON files, custom Blossom Realm noise settings, {len(biome_ids)} biomes, Wisp spawn ecology, Moonpetal ore resources, and vanilla loot-table compatibility.")
           PY
 
       - name: Build mod
         run: gradle build --no-daemon
+
+      - name: Generate fresh Blossom and Astral chunks on a dedicated server
+        timeout-minutes: 6
+        run: python3 scripts/realm_smoke.py
+
+      - name: Upload GameTest reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linyu-greeter-gametest-reports
+          path: |
+            build/test-results/**
+            build/reports/**
+            build/gametest/**
+            run/realm-smoke.log
+            run/logs/**
+            run/**/logs/**
+            build/run/**/logs/**
+          if-no-files-found: ignore
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4

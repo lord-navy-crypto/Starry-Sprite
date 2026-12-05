@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:min",
+  "argument1": {
+    "type": "minecraft:min",
+    "argument1": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": 48,
+      "from_value": -1,
+      "to_y": 64,
+      "to_value": 1
+    },
+    "argument2": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": 210,
+      "from_value": 1,
+      "to_y": 226,
+      "to_value": -1
+    }
+  },
+  "argument2": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": "linyu-greeter:astral_island_field",
+      "argument2": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": 55,
+          "from_value": -1.25,
+          "to_y": 132,
+          "to_value": 0
+        },
+        "argument2": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": 132,
+          "from_value": 0,
+          "to_y": 212,
+          "to_value": -1.25
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:clamp",
+      "input": {
+        "type": "minecraft:mul",
+        "argument1": 0.09,
+        "argument2": {
+          "type": "minecraft:noise",
+          "noise": "linyu-greeter:astral_detail",
+          "xz_scale": 1,
+          "y_scale": 1
+        }
+      },
+      "min": -0.09,
+      "max": 0.09
+    }
+  }
+}

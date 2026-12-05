@@ -1,0 +1,93 @@
+{
+  "type": "linyu-greeter:astral_archipelago",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "linyu-greeter:astral_archipelago",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "linyu-greeter:prism_crown",
+          "parameters": {
+            "temperature": [
+              -1,
+              -0.25
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "continentalness": [
+              -1.2,
+              1
+            ],
+            "erosion": [
+              -1,
+              1
+            ],
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "linyu-greeter:nimbus_canopy",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              1
+            ],
+            "humidity": [
+              0.1,
+              1
+            ],
+            "continentalness": [
+              -1.2,
+              1
+            ],
+            "erosion": [
+              -1,
+              1
+            ],
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "linyu-greeter:zephyr_gardens",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              1
+            ],
+            "humidity": [
+              -1,
+              0.1
+            ],
+            "continentalness": [
+              -1.2,
+              1
+            ],
+            "erosion": [
+              -1,
+              1
+            ],
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

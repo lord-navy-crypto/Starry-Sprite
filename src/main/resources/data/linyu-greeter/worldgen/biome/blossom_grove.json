@@ -85,7 +85,8 @@
       "minecraft:patch_tall_grass_2",
       "minecraft:patch_grass_plain",
       "minecraft:flower_cherry",
-      "minecraft:trees_cherry"
+      "minecraft:trees_cherry",
+      "linyu-greeter:starfall_bloom"
     ],
     [
       "minecraft:freeze_top_layer"
