@@ -35,7 +35,7 @@ public final class BlossomTeleportService {
                     int x = preferred.getX() + dx;
                     int z = preferred.getZ() + dz;
                     BlockPos column = new BlockPos(x, world.getBottomY(), z);
-                    int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, column);
+                    int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
                     BlockPos feet = new BlockPos(x, y, z);
 
                     if (isSafeLanding(world, feet)) {

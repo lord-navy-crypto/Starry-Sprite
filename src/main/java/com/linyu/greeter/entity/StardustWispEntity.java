@@ -54,7 +54,7 @@ public class StardustWispEntity extends TameableEntity {
     @Override
     protected EntityNavigation createNavigation(World world) {
         BirdNavigation navigation = new BirdNavigation(this, world);
-        navigation.setCanOpenDoors(true);
+        navigation.setCanPathThroughDoors(true);
         navigation.setCanSwim(true);
         return navigation;
     }
@@ -91,7 +91,7 @@ public class StardustWispEntity extends TameableEntity {
                 }
 
                 if (this.random.nextInt(3) == 0) {
-                    this.setTamedBy(player);
+                    this.setOwner(player);
                     this.setPersistent();
                     this.setSitting(false);
                     world.sendEntityStatus(this, (byte) 7);
@@ -146,7 +146,7 @@ public class StardustWispEntity extends TameableEntity {
             double targetX = this.getX() + (this.random.nextDouble() - 0.5) * 14.0;
             double targetZ = this.getZ() + (this.random.nextDouble() - 0.5) * 14.0;
             BlockPos samplePos = BlockPos.ofFloored(targetX, this.getY(), targetZ);
-            int groundY = server.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, samplePos);
+            int groundY = server.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, samplePos.getX(), samplePos.getZ());
             double targetY = groundY + 3.0 + this.random.nextDouble() * 3.0;
             this.getNavigation().startMovingTo(targetX, targetY, targetZ, 1.0);
         }
