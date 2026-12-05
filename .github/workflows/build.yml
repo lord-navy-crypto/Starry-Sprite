@@ -85,6 +85,8 @@ jobs:
               "linyu-greeter:blossom_grove": "minecraft:moss_block",
               "linyu-greeter:starlit_meadow": "minecraft:grass_block",
               "linyu-greeter:moonpetal_lake": "minecraft:sand",
+              "linyu-greeter:crystal_highlands": "minecraft:calcite",
+              "linyu-greeter:twilight_wetlands": "minecraft:mud",
           }
           root_surface_sequence = noise_settings["surface_rule"].get("sequence", [])
           if len(root_surface_sequence) < 2:
@@ -116,8 +118,8 @@ jobs:
 
           if source_type == "minecraft:multi_noise":
               entries = source.get("biomes", [])
-              if len(entries) < 3:
-                  raise SystemExit("Blossom Realm must define at least three climate biomes.")
+              if len(entries) != 5:
+                  raise SystemExit("Blossom Realm must define exactly five climate biomes.")
 
               climate_fields = ("temperature", "humidity", "continentalness", "erosion", "weirdness")
               for entry in entries:
@@ -212,6 +214,8 @@ jobs:
               "blossom_grove": True,
               "starlit_meadow": True,
               "moonpetal_lake": False,
+              "crystal_highlands": False,
+              "twilight_wetlands": False,
           }
           for biome_name, should_spawn in wisp_spawn_expectations.items():
               biome_path = root / f"data/linyu-greeter/worldgen/biome/{biome_name}.json"
@@ -362,6 +366,28 @@ jobs:
           vanilla_overrides = list(vanilla_loot_dir.glob("*.json")) if vanilla_loot_dir.exists() else []
           if vanilla_overrides:
               raise SystemExit("Do not replace vanilla block loot tables: " + ", ".join(map(str, vanilla_overrides)))
+
+          # Verify the realm-specific dimension type and the new custom feature graph.
+          dimension_type_path = root / "data/linyu-greeter/dimension_type/blossom_realm.json"
+          assert dimension["type"] == "linyu-greeter:blossom_realm"
+          realm_type = json.loads(dimension_type_path.read_text(encoding="utf-8"))
+          assert realm_type["min_y"] == -64 and realm_type["height"] == 384 and realm_type["has_skylight"]
+          assert "linyu-greeter:blossom_relief" in json.dumps(noise_settings["noise_router"]["final_density"])
+          assert "linyu-greeter:relief_offset" in json.dumps(noise_settings["noise_router"]["preliminary_surface_level"])
+          for name in ("blossom_relief", "relief_offset"):
+              assert (root / f"data/linyu-greeter/worldgen/density_function/{name}.json").is_file()
+          assert (root / "data/linyu-greeter/worldgen/noise/relief_detail.json").is_file()
+          realm_features = {"blossom_grove": ["starfall_bloom"], "starlit_meadow": ["starfall_bloom"],
+                            "twilight_wetlands": ["lantern_reeds"], "crystal_highlands": ["crystal_bloom", "crystal_vein"]}
+          for name, features in realm_features.items():
+              biome = json.loads((root / f"data/linyu-greeter/worldgen/biome/{name}.json").read_text(encoding="utf-8"))
+              for feature in features:
+                  feature_id = "linyu-greeter:" + feature
+                  assert feature_id in biome["features"][6 if feature == "crystal_vein" else 9]
+                  placed = json.loads((root / f"data/linyu-greeter/worldgen/placed_feature/{feature}.json").read_text(encoding="utf-8"))
+                  assert placed["feature"] == feature_id
+                  assert placed["placement"][-1]["type"] == "minecraft:biome"
+                  assert (root / f"data/linyu-greeter/worldgen/configured_feature/{feature}.json").is_file()
 
           print(f"Validated {len(files)} JSON files, custom Blossom Realm noise settings, {len(biome_ids)} biomes, Wisp spawn ecology, Moonpetal ore resources, and vanilla loot-table compatibility.")
           PY

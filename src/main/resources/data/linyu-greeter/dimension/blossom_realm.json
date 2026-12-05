@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:overworld",
+  "type": "linyu-greeter:blossom_realm",
   "generator": {
     "type": "minecraft:noise",
     "settings": "linyu-greeter:blossom_realm",
@@ -7,10 +7,64 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
-          "biome": "linyu-greeter:blossom_grove",
+          "biome": "linyu-greeter:crystal_highlands",
           "parameters": {
             "temperature": [
-              0.15,
+              -1,
+              1
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "continentalness": [
+              0.05,
+              1
+            ],
+            "erosion": [
+              -1,
+              -0.45
+            ],
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "linyu-greeter:moonpetal_lake",
+          "parameters": {
+            "temperature": [
+              -1,
+              1
+            ],
+            "humidity": [
+              -1,
+              1
+            ],
+            "continentalness": [
+              -1.2,
+              -0.35
+            ],
+            "erosion": [
+              -1,
+              1
+            ],
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "linyu-greeter:twilight_wetlands",
+          "parameters": {
+            "temperature": [
+              -1,
               1
             ],
             "humidity": [
@@ -18,11 +72,38 @@
               1
             ],
             "continentalness": [
-              -0.19,
-              1
+              -0.35,
+              -0.05
             ],
             "erosion": [
               -1,
+              1
+            ],
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "linyu-greeter:blossom_grove",
+          "parameters": {
+            "temperature": [
+              -1,
+              1
+            ],
+            "humidity": [
+              0.15,
+              1
+            ],
+            "continentalness": [
+              -0.05,
+              1
+            ],
+            "erosion": [
+              -0.45,
               1
             ],
             "weirdness": [
@@ -37,46 +118,19 @@
           "biome": "linyu-greeter:starlit_meadow",
           "parameters": {
             "temperature": [
-              -0.4,
-              0.7
+              -1,
+              1
             ],
             "humidity": [
               -1,
               0.15
             ],
             "continentalness": [
-              -0.19,
+              -0.35,
               1
             ],
             "erosion": [
-              -1,
-              1
-            ],
-            "weirdness": [
-              -1,
-              1
-            ],
-            "depth": 0,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "linyu-greeter:moonpetal_lake",
-          "parameters": {
-            "temperature": [
               -0.45,
-              0.7
-            ],
-            "humidity": [
-              0.15,
-              1
-            ],
-            "continentalness": [
-              -1.2,
-              -0.19
-            ],
-            "erosion": [
-              -1,
               1
             ],
             "weirdness": [

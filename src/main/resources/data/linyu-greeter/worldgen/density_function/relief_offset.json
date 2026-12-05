@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:clamp",
+    "min": -0.12,
+    "max": 0.12,
+    "input": {
+      "type": "minecraft:mul",
+      "argument1": 0.12,
+      "argument2": {
+        "type": "minecraft:noise",
+        "noise": "linyu-greeter:relief_detail",
+        "xz_scale": 1,
+        "y_scale": 0
+      }
+    }
+  }
+}
