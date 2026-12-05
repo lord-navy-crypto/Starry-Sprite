@@ -2,7 +2,7 @@ package com.linyu.greeter.entity;
 
 import com.linyu.greeter.GreeterMod;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
@@ -26,13 +26,9 @@ public final class ModEntities {
     public static final EntityType<StardustWispEntity> WISP = Registry.register(
             Registries.ENTITY_TYPE,
             WISP_KEY,
-            FabricEntityType.Builder.createMob(StardustWispEntity::new, SpawnGroup.CREATURE, builder ->
-                    builder.spawnRestriction(
-                            SpawnLocationTypes.ON_GROUND,
-                            Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
-                            ModEntities::canSpawnOnSafeGround
-                    )
-            ).dimensions(0.6F, 0.8F).build(WISP_KEY));
+            FabricEntityTypeBuilder.<StardustWispEntity>createMob().entityFactory(StardustWispEntity::new).spawnGroup(SpawnGroup.CREATURE)
+                    .spawnRestriction(SpawnLocationTypes.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, ModEntities::canSpawnOnSafeGround)
+                    .dimensions(net.minecraft.entity.EntityDimensions.fixed(0.6F, 0.8F)).build());
 
     private ModEntities() {
     }

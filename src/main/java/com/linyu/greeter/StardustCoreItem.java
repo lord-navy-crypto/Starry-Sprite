@@ -5,7 +5,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.world.World;
 
@@ -16,22 +16,22 @@ public class StardustCoreItem extends Item {
     }
 
     @Override
-    public ActionResult use(World world, PlayerEntity user, Hand hand) {
+    public TypedActionResult<net.minecraft.item.ItemStack> use(World world, PlayerEntity user, Hand hand) {
         if (user.getHealth() >= user.getMaxHealth()) {
-            return ActionResult.PASS;
+            return TypedActionResult.pass(user.getStackInHand(hand));
         }
 
         ItemStack stack = user.getStackInHand(hand);
-        if (!world.isClient()) {
+        if (!world.isClient) {
             user.heal(4.0F);
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 100, 0));
-            user.getItemCooldownManager().set(stack, 20);
+            user.getItemCooldownManager().set(this, 20);
 
             if (!user.getAbilities().creativeMode) {
                 stack.decrement(1);
             }
         }
 
-        return ActionResult.SUCCESS;
+        return TypedActionResult.success(user.getStackInHand(hand));
     }
 }

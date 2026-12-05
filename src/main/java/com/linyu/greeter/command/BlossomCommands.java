@@ -47,8 +47,7 @@ public final class BlossomCommands {
         ServerPlayerEntity player = source.getPlayerOrThrow();
         ServerWorld destination = source.getServer().getWorld(ASTRAL_ARCHIPELAGO_KEY);
         BlockPos landing = destination == null ? null : BlossomTeleportService.findSafeLanding(destination, BlockPos.ORIGIN);
-        if (landing == null || !player.teleport(destination, landing.getX() + 0.5, landing.getY(),
-                landing.getZ() + 0.5, Set.of(), player.getYaw(), player.getPitch(), true)) {
+        if (landing == null || !BlossomTeleportService.teleport(player, destination, landing)) {
             source.sendError(Text.translatable("commands.linyu-greeter.blossom.failed"));
             return 0;
         }
@@ -71,16 +70,7 @@ public final class BlossomCommands {
             return 0;
         }
 
-        boolean moved = player.teleport(
-                destination,
-                landing.getX() + 0.5,
-                landing.getY(),
-                landing.getZ() + 0.5,
-                Set.of(),
-                player.getYaw(),
-                player.getPitch(),
-                true
-        );
+        boolean moved = BlossomTeleportService.teleport(player, destination, landing);
 
         if (moved) {
             source.sendFeedback(
@@ -97,7 +87,7 @@ public final class BlossomCommands {
     private static int returnToOverworld(ServerCommandSource source) throws CommandSyntaxException {
         ServerPlayerEntity player = source.getPlayerOrThrow();
         ServerWorld destination = source.getServer().getOverworld();
-        BlockPos preferred = destination.getSpawnPoint().getPos();
+        BlockPos preferred = destination.getSpawnPos();
         BlockPos landing = BlossomTeleportService.findSafeLanding(destination, preferred);
 
         if (landing == null) {
@@ -105,16 +95,7 @@ public final class BlossomCommands {
             return 0;
         }
 
-        boolean moved = player.teleport(
-                destination,
-                landing.getX() + 0.5,
-                landing.getY(),
-                landing.getZ() + 0.5,
-                Set.of(),
-                player.getYaw(),
-                player.getPitch(),
-                true
-        );
+        boolean moved = BlossomTeleportService.teleport(player, destination, landing);
 
         if (moved) {
             source.sendFeedback(

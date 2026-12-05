@@ -46,9 +46,9 @@ public class StardustWispEntity extends TameableEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return TameableEntity.createMobAttributes()
-                .add(EntityAttributes.MAX_HEALTH, 12.0)
-                .add(EntityAttributes.MOVEMENT_SPEED, 0.28)
-                .add(EntityAttributes.FLYING_SPEED, 0.5);
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 12.0)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.28)
+                .add(EntityAttributes.GENERIC_FLYING_SPEED, 0.5);
     }
 
     @Override
@@ -82,10 +82,10 @@ public class StardustWispEntity extends TameableEntity {
     @Override
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack stack = player.getStackInHand(hand);
-        World world = this.getEntityWorld();
+        World world = this.getWorld();
 
         if (!this.isTamed() && stack.isOf(GreeterMod.STARDUST)) {
-            if (!world.isClient()) {
+            if (!world.isClient) {
                 if (!player.getAbilities().creativeMode) {
                     stack.decrement(1);
                 }
@@ -104,7 +104,7 @@ public class StardustWispEntity extends TameableEntity {
 
         if (this.isOwner(player)) {
             if (stack.isOf(GreeterMod.STARDUST) && this.getHealth() < this.getMaxHealth()) {
-                if (!world.isClient()) {
+                if (!world.isClient) {
                     this.heal(4.0F);
                     if (!player.getAbilities().creativeMode) {
                         stack.decrement(1);
@@ -115,7 +115,7 @@ public class StardustWispEntity extends TameableEntity {
             }
 
             if (stack.isEmpty()) {
-                if (!world.isClient()) {
+                if (!world.isClient) {
                     this.setSitting(!this.isSitting());
                     this.getNavigation().stop();
                 }
@@ -127,7 +127,7 @@ public class StardustWispEntity extends TameableEntity {
     }
 
     @Override
-    public boolean handleFallDamage(double fallDistance, float damageMultiplier, DamageSource source) {
+    public boolean handleFallDamage(float fallDistance, float damageMultiplier, DamageSource source) {
         return false;
     }
 
@@ -135,7 +135,7 @@ public class StardustWispEntity extends TameableEntity {
     public void tick() {
         super.tick();
 
-        if (!(this.getEntityWorld() instanceof ServerWorld server)) {
+        if (!(this.getWorld() instanceof ServerWorld server)) {
             return;
         }
 

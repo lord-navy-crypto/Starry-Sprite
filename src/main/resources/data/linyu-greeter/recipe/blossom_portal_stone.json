@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": "linyu-greeter:stardust",
-    "C": "minecraft:cherry_planks",
-    "A": "minecraft:amethyst_shard"
+    "S": {
+      "item": "linyu-greeter:stardust"
+    },
+    "C": {
+      "item": "minecraft:cherry_planks"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
   },
   "pattern": [
     "SCS",

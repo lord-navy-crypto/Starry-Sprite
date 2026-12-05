@@ -28,7 +28,7 @@ public class BlossomPortalStoneBlock extends TransparentBlock {
     @Override
     public ActionResult onUse(BlockState state, World world, BlockPos pos,
                               PlayerEntity player, BlockHitResult hit) {
-        if (world.isClient()) {
+        if (world.isClient) {
             return ActionResult.SUCCESS;
         }
         if (!(world instanceof ServerWorld sourceWorld)
@@ -42,7 +42,7 @@ public class BlossomPortalStoneBlock extends TransparentBlock {
 
         if (sourceWorld.getRegistryKey().equals(BlossomCommands.BLOSSOM_REALM_KEY)) {
             destination = server.getOverworld();
-            preferred = destination.getSpawnPoint().getPos();
+            preferred = destination.getSpawnPos();
         } else if (sourceWorld.getRegistryKey().equals(server.getOverworld().getRegistryKey())) {
             destination = server.getWorld(BlossomCommands.BLOSSOM_REALM_KEY);
             if (destination == null) {
@@ -67,16 +67,7 @@ public class BlossomPortalStoneBlock extends TransparentBlock {
             return ActionResult.SUCCESS;
         }
 
-        boolean moved = serverPlayer.teleport(
-                destination,
-                landing.getX() + 0.5,
-                landing.getY(),
-                landing.getZ() + 0.5,
-                java.util.Set.of(),
-                serverPlayer.getYaw(),
-                serverPlayer.getPitch(),
-                true
-        );
+        boolean moved = BlossomTeleportService.teleport(serverPlayer, destination, landing);
 
         if (!moved) {
             serverPlayer.sendMessage(Text.translatable("message.linyu-greeter.portal.failed"), true);

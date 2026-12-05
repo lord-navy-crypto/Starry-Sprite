@@ -7,7 +7,7 @@ import net.minecraft.item.Item;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -18,26 +18,25 @@ public final class SkywardSigilItem extends Item {
     public SkywardSigilItem(Settings settings) { super(settings); }
 
     @Override
-    public ActionResult use(World world, PlayerEntity user, Hand hand) {
+    public TypedActionResult<net.minecraft.item.ItemStack> use(World world, PlayerEntity user, Hand hand) {
         boolean entering = world.getRegistryKey().equals(BlossomCommands.BLOSSOM_REALM_KEY);
         boolean returning = world.getRegistryKey().equals(BlossomCommands.ASTRAL_ARCHIPELAGO_KEY);
         if (!entering && !returning) {
-            if (!world.isClient()) user.sendMessage(Text.translatable("message.linyu-greeter.skyward.invalid"), true);
-            return ActionResult.PASS;
+            if (!world.isClient) user.sendMessage(Text.translatable("message.linyu-greeter.skyward.invalid"), true);
+            return TypedActionResult.pass(user.getStackInHand(hand));
         }
-        if (world.isClient()) return ActionResult.SUCCESS;
-        if (!(world instanceof ServerWorld source) || !(user instanceof ServerPlayerEntity player)) return ActionResult.PASS;
+        if (world.isClient) return TypedActionResult.success(user.getStackInHand(hand));
+        if (!(world instanceof ServerWorld source) || !(user instanceof ServerPlayerEntity player)) return TypedActionResult.pass(user.getStackInHand(hand));
         ServerWorld destination = source.getServer().getWorld(entering
                 ? BlossomCommands.ASTRAL_ARCHIPELAGO_KEY : BlossomCommands.BLOSSOM_REALM_KEY);
         BlockPos landing = destination == null ? null : BlossomTeleportService.findSafeLanding(destination, BlockPos.ORIGIN);
-        if (landing == null || !player.teleport(destination, landing.getX() + 0.5, landing.getY(),
-                landing.getZ() + 0.5, Set.of(), player.getYaw(), player.getPitch(), true)) {
+        if (landing == null || !BlossomTeleportService.teleport(player, destination, landing)) {
             player.sendMessage(Text.translatable("commands.linyu-greeter.blossom.failed"), true);
-            return ActionResult.FAIL;
+            return TypedActionResult.fail(user.getStackInHand(hand));
         }
-        user.getItemCooldownManager().set(user.getStackInHand(hand), 40);
+        user.getItemCooldownManager().set(this, 40);
         player.sendMessage(Text.translatable(entering ? "message.linyu-greeter.skyward.enter" :
                 "message.linyu-greeter.skyward.return"), true);
-        return ActionResult.SUCCESS;
+        return TypedActionResult.success(user.getStackInHand(hand));
     }
 }

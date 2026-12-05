@@ -18,6 +18,12 @@ public final class BlossomTeleportService {
     private BlossomTeleportService() {
     }
 
+    public static boolean teleport(net.minecraft.server.network.ServerPlayerEntity player, ServerWorld destination, BlockPos landing) {
+        if (destination == null || landing == null) return false;
+        player.teleport(destination, landing.getX() + 0.5, landing.getY(), landing.getZ() + 0.5, player.getYaw(), player.getPitch());
+        return player.getWorld() == destination;
+    }
+
     public static BlockPos findSafeLanding(ServerWorld world, BlockPos preferred) {
         for (int radius = 0; radius <= MAX_SEARCH_RADIUS; radius++) {
             for (int dx = -radius; dx <= radius; dx++) {

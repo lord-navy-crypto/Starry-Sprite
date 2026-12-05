@@ -1,7 +1,6 @@
 {
   "ambient_light": 0.1,
   "bed_works": true,
-  "cloud_height": 88,
   "coordinate_scale": 1,
   "effects": "minecraft:overworld",
   "has_ceiling": false,
