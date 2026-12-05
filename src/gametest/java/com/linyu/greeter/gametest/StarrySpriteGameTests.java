@@ -179,4 +179,45 @@ public class StarrySpriteGameTests {
         );
         context.complete();
     }
+
+    /** The original 1.5.3 item and entity IDs must remain available to existing worlds. */
+    @GameTest
+    public void originalStardustContentRemainsRegistered(TestContext context) {
+        context.assertTrue(
+                Registries.ITEM.get(Identifier.of(GreeterMod.MOD_ID, "stardust")) == GreeterMod.STARDUST,
+                Text.literal("Original Stardust item ID must remain available."));
+        context.assertTrue(
+                Registries.ITEM.get(Identifier.of(GreeterMod.MOD_ID, "stardust_core")) == GreeterMod.STARDUST_CORE,
+                Text.literal("Original Stardust Core item ID must remain available."));
+        context.assertTrue(
+                Registries.ITEM.get(Identifier.of(GreeterMod.MOD_ID, "stardust_wisp_spawn_egg"))
+                        instanceof net.minecraft.item.SpawnEggItem,
+                Text.literal("Original Wisp spawn egg must remain available."));
+        context.assertTrue(
+                Registries.ENTITY_TYPE.get(Identifier.of(GreeterMod.MOD_ID, "stardust_wisp")) == ModEntities.WISP,
+                Text.literal("Original Wisp entity ID must remain available."));
+        context.complete();
+    }
+
+    /** Exercise the original Core's healing behavior with the integrated survival safeguards. */
+    @GameTest
+    public void originalStardustCorePreservesHealingContract(TestContext context) {
+        PlayerEntity player = context.createMockPlayer(GameMode.SURVIVAL);
+        player.setHealth(player.getMaxHealth());
+        player.setStackInHand(Hand.MAIN_HAND, new ItemStack(GreeterMod.STARDUST_CORE, 2));
+
+        GreeterMod.STARDUST_CORE.use(context.getWorld(), player, Hand.MAIN_HAND);
+        context.assertTrue(player.getStackInHand(Hand.MAIN_HAND).getCount() == 2,
+                Text.literal("At full health the Core must not be consumed."));
+
+        player.setHealth(10.0F);
+        GreeterMod.STARDUST_CORE.use(context.getWorld(), player, Hand.MAIN_HAND);
+        context.assertTrue(Math.abs(player.getHealth() - 14.0F) < 0.001F,
+                Text.literal("Original Core must restore four health points."));
+        context.assertTrue(player.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.REGENERATION),
+                Text.literal("Original Core must grant Regeneration."));
+        context.assertTrue(player.getStackInHand(Hand.MAIN_HAND).getCount() == 1,
+                Text.literal("A successful survival use must consume exactly one Core."));
+        context.complete();
+    }
 }
