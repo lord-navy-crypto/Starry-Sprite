@@ -45,6 +45,19 @@ public final class BlossomTeleportService {
             }
         }
 
+        // The origin can be ocean or void. Sample distant columns without generating every intervening chunk.
+        for (int radius = 32; radius <= 512; radius *= 2) {
+            for (int dx = -radius; dx <= radius; dx += radius) {
+                for (int dz = -radius; dz <= radius; dz += radius) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
+                    int x = preferred.getX() + dx;
+                    int z = preferred.getZ() + dz;
+                    int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+                    BlockPos feet = new BlockPos(x, y, z);
+                    if (isSafeLanding(world, feet)) return feet;
+                }
+            }
+        }
         return null;
     }
 
